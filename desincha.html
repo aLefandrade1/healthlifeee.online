@@ -2,11 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f3">
 <title>Teste da Barriga Estufada | Truque da Fibra</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <script>
 /* ================== CONFIGURAÇÃO (edite aqui) ================== */
@@ -20,14 +22,13 @@ window.CFG = {
   // Especialista. Sem nome, os textos usam "nossa nutricionista".
   nutriNome: "",
   nutriCrn: "",
-  // Vídeos VTurb das mini-VSLs: cole só o ID do player (ex.: "69ebe9d89c356ea99e9267f9")
-  // e o ID da conta (a parte do link scripts.converteai.net/<conta>/players/...).
+  // Vídeos VTurb das mini-VSLs: ID da conta (scripts.converteai.net/<conta>/...) e ID de cada player.
   vturbConta: "",
   video1: "",
   video2: "",
   // Âncora de valor real (ex.: "R$ 250"). Vazio = a âncora não aparece.
   consultaNutri: "",
-  // Imagem da tela 1 (URL). Vazio = ilustração padrão.
+  // Imagem da tela 1 (URL, de preferência PNG sem fundo). Vazio = cena 3D padrão.
   heroImg: "",
   // Depoimentos REAIS. Vazio = os blocos de depoimento não aparecem.
   // Formato: { nome: "Ana", idade: 42, texto: "...", foto: "url opcional" }
@@ -43,134 +44,305 @@ if (CFG.utmifyPixelId) {
 }
 </script>
 <style>
-:root{--bg:#fbf7f2;--card:#fff;--ink:#23201d;--mut:#6f6760;--line:#ece4da;--pri:#2f8f5b;--pri2:#24724a;--acc:#f26b4f;--soft:#e8f4ec;--warn:#fff4e5}
+/* Paleta "spa acolhedor": creme e rosa-blush (conforto, feminino),
+   verde-sálvia (saúde, natural), pêssego-coral só para o botão de compra. */
+:root{
+  --bg:#fff8f3; --blush:#fbe4dd; --peach:#ffd9c7; --lav:#e9dff5;
+  --sage:#7fb394; --sage2:#5a9675; --sageL:#e3f1e8;
+  --coral:#f2894f; --coral2:#e86a3c; --red:#e53935; --red2:#c62828; --rose:#d98597;
+  --ink:#3b2b31; --mut:#7d6a71; --line:rgba(122,80,90,.14);
+  --glass:rgba(255,255,255,.62); --edge:rgba(255,255,255,.9);
+  --sh:0 24px 50px -22px rgba(150,90,95,.35);
+  --r:24px;
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.45}
-#top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px 8px}
-#top .brand{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:15px;color:var(--pri2);letter-spacing:.3px}
-#top .brand i{width:9px;height:9px;border-radius:50%;background:var(--acc);display:inline-block}
-#bar{height:7px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
-#bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),#57b97f);border-radius:9px;transition:width .5s}
-#back{position:absolute;left:12px;top:9px;border:0;background:none;font-size:22px;color:var(--mut);cursor:pointer;padding:2px 8px}
-main{max-width:480px;margin:0 auto;padding:8px 18px 120px}
-.scr{animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h1{font-size:26px;line-height:1.15;font-weight:900;margin:10px 0 10px;text-align:center}
-h2{font-size:22px;line-height:1.2;font-weight:800;margin:14px 0 6px;text-align:center}
-.sub{color:var(--mut);text-align:center;margin-bottom:14px}
-.hl{color:var(--pri2)}
-.acc{color:var(--acc)}
-.opts{display:grid;gap:10px;margin-top:16px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:15px 16px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s}
-.opt:active{transform:scale(.98)}
-.opt.on{border-color:var(--pri);background:var(--soft)}
-.opt .ck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff}
-.opt.on .ck{background:var(--pri);border-color:var(--pri)}
-.opt .em{font-size:22px;flex:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.tile{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
-.tile.on{border-color:var(--pri);background:var(--soft)}
-.tile svg{width:64px;height:118px;display:block;margin:0 auto 6px}
-.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--pri);color:#fff;font:inherit;font-weight:900;font-size:18px;padding:17px 14px;cursor:pointer;box-shadow:0 6px 0 var(--pri2);margin-top:18px;letter-spacing:.3px}
-.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--pri2)}
-.btn[disabled]{opacity:.45;pointer-events:none}
-.btn.acc{background:var(--acc);box-shadow:0 6px 0 #c94f37}
-.btn.ghost{background:none;color:var(--mut);box-shadow:none;font-weight:700;font-size:16px;margin-top:6px;text-decoration:underline}
-.note{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-.mirror{font-size:18px}
-.mirror p+p{margin-top:10px}
-.big{font-size:44px;text-align:center;margin-top:6px}
-.dep{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;font-size:15.5px}
-.dep img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
-.dep b{display:block;font-size:14px;color:var(--mut);margin-top:4px}
-input.txt{width:100%;font:inherit;font-size:20px;font-weight:700;padding:16px;border:2px solid var(--line);border-radius:14px;margin-top:16px;background:#fff;text-align:center}
-input.txt:focus{outline:0;border-color:var(--pri)}
-.rng{margin-top:22px;text-align:center}
-.rng .val{font-size:46px;font-weight:900;color:var(--pri2)}
-.rng .val small{font-size:20px;color:var(--mut);margin-left:4px}
-.rng input{width:100%;margin-top:14px;accent-color:var(--pri);height:34px}
-.imc{margin-top:14px}
-.imc .scale{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,#7cc4e8 0 18%,#5cc18a 18% 45%,#f4c542 45% 68%,#f08c4a 68% 85%,#e25555 85%)}
-.imc .pin{position:absolute;top:-7px;width:4px;height:26px;background:var(--ink);border-radius:3px}
-.imc .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:8px}
-.hero{display:block;width:100%;border-radius:18px;margin-top:6px;max-height:230px;object-fit:cover}
-.heroart{background:linear-gradient(160deg,#e8f4ec,#fdeee6);border-radius:18px;height:200px;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
-.scar{font-size:14px;color:var(--acc);font-weight:800;text-align:center;margin-top:12px}
-.fasc{margin-top:16px;display:grid;gap:8px;font-size:15.5px}
-.fasc div{padding-left:26px;position:relative}
-.fasc div:before{content:"✓";position:absolute;left:0;color:var(--pri);font-weight:900}
-.vid{position:relative;border-radius:16px;overflow:hidden;background:#111;margin-top:12px}
-.story{background:#1f2a24;color:#fff;border-radius:18px;padding:22px 20px;min-height:330px;margin-top:12px;display:flex;flex-direction:column;justify-content:center;position:relative}
-.story .tag{position:absolute;top:12px;left:16px;font-size:12px;font-weight:800;color:#9fd8b6;letter-spacing:.6px}
-.story .dots{position:absolute;top:12px;right:16px;display:flex;gap:4px}
-.story .dots i{width:16px;height:4px;border-radius:3px;background:#ffffff40}
-.story .dots i.on{background:#fff}
-.story p{font-size:19px;line-height:1.45}
-.story .ost{display:inline-block;background:var(--acc);color:#fff;font-weight:900;padding:4px 10px;border-radius:8px;margin-bottom:12px;font-size:15px}
-.story .nav{display:flex;justify-content:space-between;margin-top:18px;font-size:14px;color:#cfe;}
-.story .nav button{background:#ffffff1c;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
-.timer{font-size:14px;color:var(--mut);text-align:center;margin-top:8px}
-.load .row{margin-top:18px}
-.load .row span{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
-.load .trk{height:10px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}
-.load .trk b{display:block;height:100%;width:0;background:var(--pri);border-radius:9px}
-.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
-.modal .box{background:#fff;border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center;animation:in .25s}
-.modal .box h3{font-size:20px;margin-bottom:14px}
-.modal .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.modal .row2 .btn{margin-top:0}
-.prof{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:14.5px}
-.prof div{background:var(--bg);border-radius:10px;padding:8px 10px}
-.prof b{display:block;font-size:12px;color:var(--mut);font-weight:700}
-.ind{margin-top:12px}
-.ind .r{margin-top:10px}
-.ind .r span{display:flex;justify-content:space-between;font-weight:800;font-size:14.5px}
-.ind .t{height:10px;border-radius:9px;background:var(--line);margin-top:5px;overflow:hidden}
-.ind .t b{display:block;height:100%;border-radius:9px}
-.typebadge{display:inline-block;background:var(--acc);color:#fff;font-weight:900;border-radius:10px;padding:6px 14px;font-size:20px;margin-top:6px}
-.chart{margin-top:10px}
-.days{margin-top:12px;display:grid;gap:10px}
-.days div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px}
-.days b{color:var(--pri2)}
-.offer .price{text-align:center;margin-top:16px}
-.offer .price .v{font-size:54px;font-weight:900;color:var(--pri2);line-height:1}
-.offer .price .v small{font-size:22px;vertical-align:top;margin-right:4px}
-.offer .anc{color:var(--mut);font-size:15px;margin-top:6px}
-.offer ul{list-style:none;margin-top:10px;display:grid;gap:8px}
-.offer li{padding-left:28px;position:relative;font-size:16px}
-.offer li:before{content:"✓";position:absolute;left:4px;color:var(--pri);font-weight:900}
-.app{background:#1f2a24;border-radius:26px;padding:14px;max-width:250px;margin:14px auto 0;color:#fff}
-.app .scr2{background:#fff;color:var(--ink);border-radius:16px;padding:14px}
-.app .scr2 h4{font-size:15px}
-.app .d{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13.5px;font-weight:700}
-.app .d.lk{background:var(--bg);color:var(--mut)}
-.gar{display:flex;gap:14px;align-items:center}
-.gar .seal{flex:none;width:74px;height:74px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.1;border:4px dashed #ffffff80}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
-details summary{font-weight:800;cursor:pointer}
-details p{margin-top:8px;color:var(--mut);font-size:15.5px}
-#float{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:none;z-index:6}
-#float .btn{max-width:480px;margin:0 auto}
-.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:28px}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden}
+body{min-height:100dvh}
+
+/* ---------- fundo ---------- */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#fff6f0 0%,#fdeee8 50%,#f7efe9 100%)}
+.aur{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.aur.a1{width:70vmax;height:45vmax;left:-25vmax;top:-12vmax;background:radial-gradient(circle,#ffd3c4,transparent 65%)}
+.aur.a2{width:60vmax;height:50vmax;right:-28vmax;top:25vh;background:radial-gradient(circle,#d9eedf,transparent 65%);animation-duration:24s}
+.aur.a3{width:55vmax;height:40vmax;left:5vw;bottom:-22vmax;background:radial-gradient(circle,#ead9f6,transparent 68%);animation-duration:30s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,4vh,0) scale(1.15)}}
+#seeds{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- topo ---------- */
+#top{position:fixed;top:0;left:0;right:0;z-index:10;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:linear-gradient(180deg,rgba(255,248,243,.95),rgba(255,248,243,0))}
+.topin{max-width:480px;margin:0 auto;position:relative}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage2)}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--sage) 50%,var(--sage2));box-shadow:0 0 0 4px rgba(127,179,148,.18)}
+#bar{height:7px;border-radius:9px;margin-top:10px;background:rgba(122,80,90,.1);overflow:hidden}
+#bar b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#f6b8a6,var(--coral) 45%,var(--sage));transition:width .7s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+#bar b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-100%);animation:shine 2.2s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+#back{position:absolute;left:-6px;top:-5px;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 6px 14px -6px rgba(150,90,95,.35)}
+
+/* ---------- palco 3D ---------- */
+#stage{position:relative;z-index:2;perspective:1300px;perspective-origin:50% 30%;max-width:480px;margin:0 auto;padding:calc(78px + env(safe-area-inset-top)) 16px 130px}
+.scr{transform-style:preserve-3d;animation:enter .75s cubic-bezier(.16,1,.3,1) both}
+.scr.out{animation:leave .38s cubic-bezier(.7,0,.84,0) both}
+@keyframes enter{from{opacity:0;transform:translate3d(0,40px,-260px) rotateX(18deg) rotateY(-10deg)}to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:translate3d(-30px,-20px,-320px) rotateY(16deg) rotateX(-6deg)}}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+
+.glass{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.55));border:1px solid var(--edge);border-radius:var(--r);padding:22px 20px;backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);box-shadow:var(--sh),0 1px 0 #fff inset;transform-style:preserve-3d}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px 200px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.7),transparent 60%)}
+.glass + .glass{margin-top:14px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage2);background:var(--sageL);border:1px solid rgba(127,179,148,.35);padding:6px 12px;border-radius:99px}
+h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:14px 0 6px;text-align:center;text-wrap:balance}
+h2{font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.015em;margin:4px 0 8px;text-align:center;text-wrap:balance}
+.sub{color:var(--mut);text-align:center;font-size:16px;text-wrap:pretty}
+.hl{color:var(--sage2)}
+.hot{color:var(--red)}
+b,strong{font-weight:800}
+.center{text-align:center}
+
+/* opções 3D */
+.opts{display:grid;gap:11px;margin-top:18px;transform-style:preserve-3d}
+.opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-weight:700;font-size:16.5px;color:var(--ink);cursor:pointer;padding:16px;border-radius:18px;border:1px solid var(--edge);background:linear-gradient(160deg,#fff,rgba(255,255,255,.7));box-shadow:0 12px 24px -14px rgba(150,90,95,.45),0 1px 0 #fff inset;transform:translateZ(0);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s;opacity:0;animation:pop .55s cubic-bezier(.16,1,.3,1) forwards}
+.opt:nth-child(1){animation-delay:.12s}.opt:nth-child(2){animation-delay:.18s}.opt:nth-child(3){animation-delay:.24s}.opt:nth-child(4){animation-delay:.3s}.opt:nth-child(5){animation-delay:.36s}.opt:nth-child(6){animation-delay:.42s}
+@keyframes pop{from{opacity:0;transform:translate3d(0,18px,-60px) rotateX(25deg)}to{opacity:1;transform:translateZ(0)}}
+@media(hover:hover){.opt:hover{transform:translateZ(26px);border-color:#f4c3b5;box-shadow:0 22px 34px -16px rgba(150,90,95,.55)}}
+.opt:active{transform:translateZ(-8px) scale(.985)}
+.opt.on{border-color:var(--sage);background:linear-gradient(160deg,#eef8f1,#dcefe3);box-shadow:0 0 0 1.5px var(--sage),0 18px 36px -16px rgba(90,150,117,.55)}
+.opt .orb{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid #e8cfc8;display:grid;place-items:center;font-size:13px;color:#fff;transition:.25s}
+.opt.on .orb{background:radial-gradient(circle at 35% 30%,#a9d8b9,var(--sage2));border-color:transparent;box-shadow:0 4px 10px rgba(90,150,117,.45)}
+.opt.multi .orb{border-radius:8px}
+
+/* botões */
+.btn{position:relative;display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:17px;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:19px 18px;border-radius:18px;margin-top:20px;overflow:hidden;
+  background:linear-gradient(180deg,#9fcdb0 0%,var(--sage) 40%,var(--sage2) 100%);
+  box-shadow:0 6px 0 #437a5b,0 18px 30px -12px rgba(90,150,117,.6),0 1px 0 rgba(255,255,255,.6) inset;transform:translateZ(40px);transition:transform .12s,box-shadow .12s;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.btn:active{transform:translateZ(40px) translateY(5px);box-shadow:0 1px 0 #437a5b,0 8px 18px -8px rgba(90,150,117,.6)}
+.btn[disabled]{filter:grayscale(.6) opacity(.6);pointer-events:none}
+.btn.buy{background:linear-gradient(180deg,#ffb59c 0%,var(--coral) 45%,var(--coral2) 100%);box-shadow:0 6px 0 #b54a1f,0 20px 36px -12px rgba(232,106,60,.6),0 1px 0 rgba(255,255,255,.6) inset;animation:pulse 2.4s ease-in-out infinite}
+.btn.buy:active{box-shadow:0 1px 0 #b54a1f,0 8px 18px -8px rgba(232,106,60,.6)}
+@keyframes pulse{0%,100%{filter:none}50%{filter:brightness(1.06) drop-shadow(0 0 14px rgba(242,138,111,.45))}}
+.btn.ghost{background:none;box-shadow:none;color:var(--mut);text-transform:none;letter-spacing:0;font-weight:600;font-size:15.5px;text-decoration:underline;margin-top:8px;transform:none;padding:10px;text-shadow:none}
+.btn.ghost:after{display:none}
+.note{font-size:14px;color:var(--mut);text-align:center;margin-top:12px}
+.scar{display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:800;color:var(--red);margin-top:14px}
+.scar i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(229,57,53,.7);animation:ping 1.2s infinite,blink 1.2s infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(229,57,53,0)}}
+@keyframes blink{50%{opacity:.35}}
+
+/* hero 3D: mulheres */
+.hero3d{position:relative;height:300px;margin:6px auto 0;transform-style:flat;transform:translateZ(0);isolation:isolate}
+.hero3d img{display:block;max-height:300px;margin:0 auto;filter:drop-shadow(0 24px 24px rgba(150,90,95,.35))}
+.halo{position:absolute;left:50%;top:18px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0%,#ffe6dc 45%,rgba(255,230,220,0) 70%);animation:breath 6s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.06)}}
+.ringo{position:absolute;left:50%;top:40px;width:230px;height:230px;margin-left:-115px;border-radius:50%;border:1.5px dashed rgba(217,133,151,.45);animation:spinr 40s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.wo{position:absolute;bottom:14px;left:50%}
+.wo svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 14px rgba(150,90,95,.28))}
+.wo.w1{width:104px;margin-left:-52px;z-index:3;animation:sway 6s ease-in-out infinite}
+.wo.w2{width:82px;margin-left:-128px;bottom:26px;z-index:2;opacity:.95;animation:sway 7s ease-in-out infinite -2s}
+.wo.w3{width:82px;margin-left:46px;bottom:26px;z-index:2;opacity:.95;animation:sway 7.5s ease-in-out infinite -4s}
+@keyframes sway{0%,100%{transform:perspective(600px) translateY(0) rotateY(-12deg)}50%{transform:perspective(600px) translateY(-8px) rotateY(12deg)}}
+.floor{position:absolute;left:50%;bottom:6px;width:240px;height:26px;margin-left:-120px;border-radius:50%;background:radial-gradient(ellipse,rgba(150,90,95,.25),transparent 70%)}
+.chip3d{position:absolute;z-index:5;padding:8px 12px;border-radius:14px;font-size:13px;font-weight:800;white-space:nowrap;background:rgba(255,255,255,.88);border:1px solid #fff;box-shadow:0 14px 24px -12px rgba(150,90,95,.5);animation:orbit 7s ease-in-out infinite}
+.chip3d small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.chip3d.c1{left:-4px;top:26px}.chip3d.c2{right:-4px;top:92px;animation-delay:-2.3s}.chip3d.c3{left:-2px;bottom:70px;animation-delay:-4.6s}
+.chip3d.c1 b{color:var(--sage2)}.chip3d.c2 b{color:var(--coral2)}.chip3d.c3 b{color:var(--sage2)}
+@keyframes orbit{0%,100%{transform:translate3d(0,0,60px) rotateY(-12deg)}50%{transform:translate3d(0,-10px,90px) rotateY(10deg)}}
+
+.fasc{margin-top:16px;display:grid;gap:10px;font-size:15.5px}
+.fasc div{padding-left:30px;position:relative}
+.fasc div:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe3cb,var(--sage2))}
+
+/* espelho */
+.mirror{font-size:18px;line-height:1.55}
+.mirror p+p{margin-top:12px}
+.mirror .icon{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:linear-gradient(160deg,#fff,#ffe6dc);border:1px solid #fff;box-shadow:0 16px 26px -12px rgba(150,90,95,.45);transform:translateZ(50px);animation:spin3 8s ease-in-out infinite}
+@keyframes spin3{0%,100%{transform:translateZ(50px) rotateY(-18deg)}50%{transform:translateZ(50px) rotateY(18deg)}}
+.dep{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15.5px}
+.dep img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--peach)}
+.dep .who{display:block;font-size:13.5px;color:var(--mut);margin-top:6px}
+.stars{color:#f2b34a;letter-spacing:2px;font-size:13px}
+
+/* input / range */
+input.txt{width:100%;font:inherit;font-size:21px;font-weight:700;color:var(--ink);padding:18px;border-radius:18px;margin-top:18px;text-align:center;background:#fff;border:1.5px solid #f0d8d0;box-shadow:inset 0 2px 6px rgba(150,90,95,.08)}
+input.txt::placeholder{color:#c4b2b6}
+input.txt:focus{outline:0;border-color:var(--sage);box-shadow:0 0 0 4px rgba(127,179,148,.2)}
+.rng{margin-top:12px;text-align:center}
+.dial{position:relative;width:190px;height:190px;margin:8px auto 0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sage) 0,var(--coral) var(--p,50%),#f3e4df 0);box-shadow:0 18px 34px -14px rgba(150,90,95,.45);transform:translateZ(50px)}
+.dial:before{content:"";position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#fff4ef 70%);box-shadow:inset 0 4px 12px rgba(150,90,95,.15)}
+.dial .val{position:relative;font-size:50px;font-weight:800;letter-spacing:-.03em}
+.dial .val small{font-size:18px;color:var(--mut);margin-left:3px;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;margin-top:22px;background:#f1e1dc;outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffc9b6 55%,var(--coral));box-shadow:0 6px 14px rgba(150,90,95,.4);cursor:grab;border:3px solid #fff}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border:3px solid #fff;border-radius:50%;background:var(--coral)}
+.steps{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.steps button{width:48px;height:44px;border-radius:14px;border:1px solid #f0d8d0;background:#fff;color:var(--ink);font:inherit;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 6px 12px -8px rgba(150,90,95,.5)}
+
+.imc{margin-top:16px}
+.imc .scale{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,#a9d3ea 0 18%,#9fd0b1 18% 45%,#f6d27e 45% 68%,#f6a983 68% 85%,#e8677a 85%)}
+.imc .pin{position:absolute;top:-8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.2);transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.imc .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:10px}
+
+/* silhuetas */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{position:relative;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;padding:14px 8px 12px;border-radius:20px;border:1px solid #fff;background:linear-gradient(170deg,#fff,#fff3ee);box-shadow:0 14px 26px -16px rgba(150,90,95,.55);opacity:0;animation:pop .6s cubic-bezier(.16,1,.3,1) forwards;transition:transform .25s,border-color .25s}
+.tile:nth-child(2){animation-delay:.08s}.tile:nth-child(3){animation-delay:.16s}.tile:nth-child(4){animation-delay:.24s}
+.tile svg{width:78px;height:132px;display:block;margin:0 auto 8px;filter:drop-shadow(0 8px 8px rgba(150,90,95,.25))}
+.tile.on{border-color:var(--sage);box-shadow:0 0 0 1.5px var(--sage),0 18px 32px -14px rgba(90,150,117,.5)}
+@media(hover:hover){.tile:hover{transform:translateZ(24px) rotateX(4deg)}}
+
+/* vídeo / stories */
+.vid{border-radius:20px;overflow:hidden;background:#000;margin-top:14px;box-shadow:var(--sh)}
+.deck{position:relative;height:400px;margin-top:16px;transform-style:preserve-3d}
+.story{position:absolute;inset:0;border-radius:24px;padding:46px 22px 22px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  background:linear-gradient(165deg,#fff 0%,#fff1ea 60%,#fde4dc 100%);border:1px solid #fff;
+  box-shadow:0 34px 60px -26px rgba(150,90,95,.55);transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .6s}
+.story:before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(127,179,148,.25),transparent 65%)}
+.story.back1{transform:translate3d(0,18px,-70px) scale(.94);opacity:.7}
+.story.back2{transform:translate3d(0,34px,-140px) scale(.88);opacity:.4}
+.story.gone{transform:translate3d(-120%,0,60px) rotateY(-35deg);opacity:0}
+.story .tag{position:absolute;top:16px;left:18px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--sage2)}
+.story .dots{position:absolute;top:18px;right:16px;left:110px;display:flex;gap:4px}
+.story .dots i{flex:1;height:3px;border-radius:3px;background:#f0dcd5}
+.story .dots i.on{background:var(--coral)}
+.story p{position:relative;font-size:19.5px;line-height:1.5;font-weight:500}
+.story .ost{position:relative;align-self:flex-start;display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;padding:7px 12px;border-radius:10px;margin-bottom:14px;color:#fff;background:linear-gradient(90deg,var(--sage),var(--sage2))}
+.story .ost.pain{background:linear-gradient(90deg,#ef5350,var(--red2))}
+.story .nav{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.story .nav button{border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(180deg,#9fcdb0,var(--sage2));box-shadow:0 5px 0 #437a5b}
+.story .nav button.pv{background:#fff;color:var(--mut);box-shadow:0 4px 10px -6px rgba(150,90,95,.5)}
+.by{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;color:var(--mut);font-size:14px}
+.by .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ffd0c0,var(--rose));display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+
+/* loading */
+.ring{position:relative;width:170px;height:170px;margin:10px auto 6px;transform-style:preserve-3d}
+.ring i{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--sage);border-right-color:rgba(127,179,148,.3);animation:rot 1.6s linear infinite}
+.ring i:nth-child(2){inset:18px;border-top-color:var(--coral);border-right-color:rgba(242,138,111,.3);animation-duration:2.3s;animation-direction:reverse}
+.ring i:nth-child(3){inset:36px;border-top-color:#b79ad8;animation-duration:3s}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800}
+@keyframes rot{from{transform:rotateX(55deg) rotateZ(0)}to{transform:rotateX(55deg) rotateZ(360deg)}}
+.load .row{margin-top:16px}
+.load .row span{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14.5px}
+.load .row em{font-style:normal;color:var(--sage2)}
+.load .trk{height:9px;background:#f3e4df;border-radius:9px;margin-top:7px;overflow:hidden}
+.load .trk b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#f6b8a6,var(--sage))}
+.modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(80,50,58,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);perspective:900px}
+.modal .glass{max-width:380px;width:100%;text-align:center;animation:enter .5s cubic-bezier(.16,1,.3,1) both;background:#fff}
+.modal h3{font-size:20px;line-height:1.3;margin-bottom:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 .btn{margin-top:0;transform:none}
+.row2 .btn.no{background:#f6ece8;color:var(--ink);box-shadow:0 5px 0 #e2cfc8;text-shadow:none}
+.row2 .btn.no:after{display:none}
+
+/* diagnóstico */
+.badge3d{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:18px;font-size:21px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ef5350,var(--red),var(--red2));box-shadow:0 7px 0 #8e1c1c,0 24px 36px -14px rgba(229,57,53,.5);transform:translateZ(60px) rotateX(10deg);animation:spin3b 6s ease-in-out infinite}
+@keyframes spin3b{0%,100%{transform:translateZ(60px) rotateX(10deg) rotateY(-8deg)}50%{transform:translateZ(60px) rotateX(6deg) rotateY(8deg)}}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px;font-size:15px;font-weight:700}
+.prof div{background:#fff7f3;border:1px solid #f6e3dc;border-radius:14px;padding:10px 12px}
+.prof small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center}
+.gauge{position:relative;width:86px;height:86px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--c) calc(var(--v)*1%),#f3e4df 0);display:grid;place-items:center;box-shadow:0 12px 22px -12px rgba(150,90,95,.5)}
+.gauge:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.gauge b{position:relative;font-size:15px}
+.gl{font-size:12.5px;color:var(--mut);margin-top:8px;font-weight:700;line-height:1.3}
+
+/* plano */
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .line{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.2s .3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tl{position:relative;margin-top:4px;padding-left:28px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--coral),var(--sage))}
+.tl div{position:relative;margin-top:14px;font-size:15.5px}
+.tl div:first-child{margin-top:0}
+.tl div:before{content:"";position:absolute;left:-26px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--sage)}
+.tl b{color:var(--sage2)}
+
+/* oferta */
+.phone{position:relative;width:220px;margin:18px auto 4px;padding:12px;border-radius:36px;background:linear-gradient(145deg,#4a3a40,#2a2024);box-shadow:0 46px 70px -30px rgba(120,70,80,.7),0 0 0 2px rgba(255,255,255,.1) inset;transform:rotateY(-18deg) rotateX(8deg) rotateZ(2deg);animation:phone 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes phone{0%,100%{transform:rotateY(-18deg) rotateX(8deg) rotateZ(2deg) translateY(0)}50%{transform:rotateY(-6deg) rotateX(4deg) rotateZ(0) translateY(-10px)}}
+.phone .scrn{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#fff8f3,#fde9e2);color:var(--ink);padding:16px 12px 18px}
+.phone .notch{width:70px;height:18px;border-radius:12px;background:#2a2024;margin:-4px auto 10px}
+.phone h4{font-size:15px;font-weight:800}
+.phone .tp{font-size:11.5px;color:var(--coral2);font-weight:700}
+.phone .d{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:9px 10px;margin-top:8px;font-size:12.5px;font-weight:700;background:#fff;box-shadow:0 4px 10px rgba(150,90,95,.1)}
+.phone .d.on{background:linear-gradient(90deg,#d8efe0,#eef8f1);color:#3f7a5a}
+.phone .d.lk{color:#a8979c}
+.phone .glare{position:absolute;inset:12px;border-radius:26px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.4),transparent 35%)}
+.list{list-style:none;display:grid;gap:10px;margin-top:12px}
+.list li{position:relative;padding-left:32px;font-size:16px}
+.list li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:radial-gradient(circle at 35% 30%,#a9d8b9,var(--sage2))}
+.price{text-align:center;margin-top:18px;transform:translateZ(50px)}
+.price .v{display:inline-block;font-size:66px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.price .v small{font-size:24px;vertical-align:top;margin-right:6px;color:var(--sage2)}
+.anc{color:var(--mut);font-size:14.5px;margin-top:6px;text-align:center}
+.deadline{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:#fdecea;border:1.5px solid #f5b5b3;font-size:14.5px;font-weight:600;color:var(--red2)}
+.deadline i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);animation:ping 1.2s infinite,blink 1.2s infinite}
+.gar{display:flex;gap:16px;align-items:center}
+.seal{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.15;color:#fff;background:conic-gradient(from 0deg,#9fcdb0,var(--sage2),#9fcdb0,var(--sage2),#9fcdb0);box-shadow:0 0 0 5px rgba(127,179,148,.2),0 14px 26px -12px rgba(90,150,117,.6);animation:rot2 14s linear infinite}
+.seal span{animation:rot2 14s linear infinite reverse;display:block}
+@keyframes rot2{to{transform:rotate(360deg)}}
+details{margin-top:10px;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 8px 18px -14px rgba(150,90,95,.5)}
+details summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary:after{content:"+";color:var(--coral2);font-size:20px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--mut);font-size:15.5px}
+#float{position:fixed;left:0;right:0;bottom:0;z-index:12;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,248,243,0),rgba(255,248,243,.96) 40%);display:none}
+#float .btn{max-width:448px;margin:0 auto;transform:none}
+.foot{font-size:12px;color:#a8979c;text-align:center;margin-top:30px;line-height:1.6}
 .foot a{color:var(--mut)}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
 </style>
 </head>
 <body>
-<div id="top"><button id="back" aria-label="Voltar" style="display:none">‹</button><div class="brand"><i></i> Plano Desincha</div><div id="bar"><b></b></div></div>
-<main id="app"></main>
-<div id="float"><button class="btn acc" id="floatBtn">COMEÇAR MEU PLANO AGORA</button></div>
+<div id="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><canvas id="seeds"></canvas></div>
+<div id="top"><div class="topin"><button id="back" aria-label="Voltar" style="display:none">‹</button><div class="brand"><span class="dot"></span>Plano Desincha</div><div id="bar"><b></b></div></div></div>
+<div id="stage"><main id="app"></main></div>
+<div id="float"><button class="btn buy" id="floatBtn">Começar meu plano agora</button></div>
 
 <script>
+/* ---------- fundo: sementes flutuando em profundidade ---------- */
+(function(){
+  const cv=document.getElementById('seeds'), cx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,dpr; const P=[]; let mx=0,my=0,tx=0,ty=0;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;}
+  size(); addEventListener('resize',size);
+  const N = innerWidth<600?46:80;
+  for(let i=0;i<N;i++) P.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),s:Math.random()*.6+.4,r:Math.random()*6.28,k:Math.random()<.25,c:['#f7b9a6','#f4c7d0','#bfe0c9','#ddd0f0','#ffe2c4'][i%5]});
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);},{passive:true});
+  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/30))*.5;ty=Math.max(-1,Math.min(1,(e.beta-45)/30))*.5;},{passive:true});
+  function frame(){
+    mx+=(tx-mx)*.04; my+=(ty-my)*.04;
+    cx.clearRect(0,0,W,H);
+    for(const p of P){
+      if(!reduce){p.z-=.0009; p.y-=.0006*p.s; p.r+=.004;}
+      if(p.z<=0.02){p.z=1;p.x=Math.random()*2-1;p.y=Math.random()*2-1;}
+      if(p.y<-1.2)p.y=1.2;
+      const f=1/(p.z*1.6+.25);
+      const x=W/2+(p.x+mx*(1-p.z)*.6)*W*.5*f*.55, y=H/2+(p.y+my*(1-p.z)*.6)*H*.5*f*.55;
+      const sz=(p.k?3.2:2.2)*f*dpr*p.s, a=Math.min(1,(1-p.z)*1.4)*.75;
+      cx.save(); cx.translate(x,y); cx.rotate(p.r); cx.globalAlpha=a;
+      cx.fillStyle=p.c; cx.globalAlpha=a*.7; cx.beginPath(); cx.arc(0,0,sz*(p.k?1.6:1),0,6.28); cx.fill();
+      cx.globalAlpha=a*.9; cx.fillStyle='rgba(255,255,255,.8)'; cx.beginPath(); cx.arc(-sz*.3,-sz*.3,sz*.3,0,6.28); cx.fill();
+      cx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
 (function(){
 const C = window.CFG;
-const S = {};                         // respostas
+const S = {};
 const app = document.getElementById('app');
 const bar = document.querySelector('#bar b');
 const backBtn = document.getElementById('back');
 const hist = [];
 const qs = new URLSearchParams(location.search);
-const HV = (qs.get('h')||'a').toLowerCase();   // variante de headline: ?h=a | b | c | d
+const HV = (qs.get('h')||'a').toLowerCase();
 
 const hoje = new Date();
 const fmt = d => d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
@@ -192,70 +364,94 @@ const evento = () => (EVENTOS[S.evento]||EVENTOS['O quanto antes, sem data']);
 function dep(i){
   const d = C.depoimentos[i % Math.max(C.depoimentos.length,1)];
   if(!d) return '';
-  return `<div class="dep">${d.foto?`<img src="${esc(d.foto)}" alt="">`:''}<div>“${esc(d.texto)}”<b>${esc(d.nome)}${d.idade?', '+esc(d.idade)+' anos':''}</b></div></div>`;
+  return `<div class="glass dep">${d.foto?`<img src="${esc(d.foto)}" alt="">`:''}<div><div class="stars">★★★★★</div>“${esc(d.texto)}”<span class="who">${esc(d.nome)}${d.idade?', '+esc(d.idade)+' anos':''}</span></div></div>`;
 }
 
+let gid=0;
 function silh(b){
-  return `<svg viewBox="0 0 80 160" aria-hidden="true"><circle cx="38" cy="15" r="10" fill="#d9c6b5"/><path d="M33 27 Q28 55 31 80 Q32 100 34 118 L33 156 L45 156 L46 118 Q${48+b*0.35} 104 ${46+b} 88 Q${47+b*0.6} 74 47 66 Q54 54 49 42 Q46 30 42 27 Z" fill="#e8b89b"/></svg>`;
+  const id='sg'+(gid++);
+  return `<svg viewBox="0 0 100 200" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#ffd7b8"/><stop offset=".55" stop-color="#f2a98a"/><stop offset="1" stop-color="#c97a63"/></linearGradient></defs>
+  <circle cx="50" cy="20" r="12" fill="url(#${id})"/>
+  <path d="M44 34 C40 50 38 62 40 78 C42 92 38 104 40 116 C44 128 46 134 44 150 L45 196 L58 196 L60 150 C62 136 ${62+b*.4} 128 ${60+b*.3} 120 C${64+b} 112 ${66+b} 98 ${60+b*.5} 86 C62 80 58 76 60 70 C68 64 66 54 58 50 C56 46 54 40 53 34 Z" fill="url(#${id})"/>
+  ${b>8?`<ellipse cx="${62+b*.75}" cy="100" rx="${3+b*.12}" ry="10" fill="rgba(255,95,109,.35)"/>`:''}</svg>`;
 }
-
-/* ---------------- definição das telas ---------------- */
+function woman(sk,hr,tp,bt){
+  return `<svg viewBox="0 0 120 300" aria-hidden="true">
+  <path d="M40 42 C36 14 84 14 80 42 C84 64 88 88 80 100 L40 100 C32 88 36 64 40 42Z" fill="${hr}"/>
+  <path d="M54 56 h12 v20 h-12z" fill="${sk}"/>
+  <ellipse cx="60" cy="40" rx="15" ry="18" fill="${sk}"/>
+  <path d="M44 38 C44 18 76 16 77 38 C70 27 56 26 44 38Z" fill="${hr}"/>
+  <path d="M41 80 C32 98 31 120 40 142 C42 147 48 146 47 141 C42 121 44 101 49 89Z" fill="${sk}"/>
+  <path d="M79 80 C88 98 89 120 80 142 C78 147 72 146 73 141 C78 121 76 101 71 89Z" fill="${sk}"/>
+  <path d="M42 78 C50 72 70 72 78 78 L76 110 C71 122 69 134 72 152 L48 152 C51 134 49 122 44 110Z" fill="${sk}"/>
+  <path d="M43 79 C51 73 69 73 77 79 L75 110 C66 115 54 115 45 110Z" fill="${tp}"/>
+  <path d="M47 148 L73 148 C77 162 78 184 74 212 L71 288 L63 288 L61 196 L59 196 L57 288 L49 288 L46 212 C42 184 43 162 47 148Z" fill="${bt}"/>
+  <ellipse cx="53" cy="291" rx="6" ry="3.5" fill="#fff"/><ellipse cx="67" cy="291" rx="6" ry="3.5" fill="#fff"/>
+  <ellipse cx="60" cy="131" rx="12.5" ry="3.4" fill="none" stroke="#f5a623" stroke-width="2.2" stroke-dasharray="2.4 1.6"/>
+  <path d="M46 84 C50 80 56 79 58 80 L52 108" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/></svg>`;
+}
+function hero(){
+  if(C.heroImg) return `<div class="hero3d"><img src="${esc(C.heroImg)}" alt=""></div>`;
+  return `<div class="hero3d"><div class="halo"></div><div class="ringo"></div><div class="floor"></div>
+  <div class="wo w2">${woman('#8d5a44','#2b1a14','#f4a7b9','#6b5a8e')}</div>
+  <div class="wo w3">${woman('#f1c6a8','#b5793f','#a8d5ba','#4d6a73')}</div>
+  <div class="wo w1">${woman('#d9a07e','#3a2418','#f28a6f','#3b2b31')}</div></div>`;
+}
 const SCREENS = [
  {id:'intro', render(){
    const H = {
      a:`Descubra quantos centímetros de barriga você pode desinchar em 21 dias com o <span class="hl">Truque da Fibra</span>, com base na sua idade`,
-     b:`Sua barriga <span class="acc">não é gordura</span>. Faça o teste de 2 minutos e descubra o que está estufando ela`,
+     b:`Sua barriga <span class="hot">não é gordura</span>. Faça o teste de 2 minutos e descubra o que está estufando ela`,
      c:`O <span class="hl">Truque da Fibra</span> que viralizou: descubra a dose certa para o seu corpo e desinche a barriga em 21 dias`
    };
    const h = H[HV] || H.a;
-   const img = C.heroImg ? `<img class="hero" src="${esc(C.heroImg)}" alt="">`
-     : `<div class="heroart">${silh(16)}<span style="font-size:34px">→</span>${silh(0)}</div>`;
    const fasc = HV==='d' ? `<div class="fasc"><div>O alimento “saudável” que mais estufa a barriga de mulheres acima dos 35</div><div>Por que comer MAIS da fibra certa faz a barriga diminuir</div><div>A dose exata de fibra pro seu peso (a maioria come menos da metade)</div></div>` : '';
-   return `<h1>${HV==='d'?H.a:h}</h1><p class="sub">Responda algumas perguntas rápidas e receba seu <b>Plano Desincha</b> personalizado.</p>${img}
-   <button class="btn" data-go>FAZER MEU DIAGNÓSTICO GRÁTIS</button>
-   <p class="scar">Diagnóstico gratuito disponível até hoje, ${fmt(hoje)}. Leva 2 minutos.</p>${fasc}`;
+   return `<div class="center"><span class="eyebrow">Diagnóstico gratuito · 2 min</span></div><h1>${HV==='d'?H.a:h}</h1>${hero()}
+   <p class="sub">Responda algumas perguntas rápidas e receba seu <b>Plano Desincha</b> personalizado.</p>
+   <button class="btn" data-go>Fazer meu diagnóstico grátis</button>
+   <p class="scar"><i></i>Disponível até hoje, ${fmt(hoje)}</p>${fasc}`;
  }},
  {id:'idade', q:'Qual é a sua idade?', key:'idade', opts:['18 a 29','30 a 39','40 a 49','50 a 59','60 ou mais']},
- {id:'esp_idade', mirror(){
-   if(faixa50()) return `<p>Depois dos 50 o metabolismo desacelera e o intestino também. Por isso a barriga parece crescer mesmo comendo pouco.</p><p>A boa notícia: o <b>Truque da Fibra</b> foi pensado para funcionar com o seu ritmo, sem dieta da fome e sem exercício pesado.</p>`;
-   if(faixa40()) return `<p>Depois dos 40 o corpo muda, mas isso não significa que a barriga “veio pra ficar”.</p><p>Boa parte do volume é <b>inchaço</b>, que piora com hormônio, estresse e intestino lento. E inchaço responde rápido quando você dá ao intestino o que ele precisa.</p>`;
-   return `<p>Na sua idade, barriga estufada quase nunca é gordura acumulada. Na maioria das vezes é <b>inchaço</b>: intestino lento, gases e retenção.</p><p>E inchaço sai muito mais rápido que gordura.</p>`;
+ {id:'esp_idade', icon:'🌿', mirror(){
+   if(faixa50()) return `<p>Depois dos 50 o metabolismo desacelera e o intestino também. Por isso a barriga parece crescer mesmo comendo pouco.</p><p>A boa notícia: o <b class="hl">Truque da Fibra</b> foi pensado para funcionar com o seu ritmo, sem dieta da fome e sem exercício pesado.</p>`;
+   if(faixa40()) return `<p>Depois dos 40 o corpo muda, mas isso não significa que a barriga “veio pra ficar”.</p><p>Boa parte do volume é <b class="hl">inchaço</b>, que piora com hormônio, estresse e intestino lento. E inchaço responde rápido quando você dá ao intestino o que ele precisa.</p>`;
+   return `<p>Na sua idade, barriga estufada quase nunca é gordura acumulada. Na maioria das vezes é <b class="hl">inchaço</b>: intestino lento, gases e retenção.</p><p>E inchaço sai muito mais rápido que gordura.</p>`;
  }, dep:0},
  {id:'objetivo', q:'O que você mais quer agora?', key:'objetivo', opts:['Desinchar a barriga e ver ela lisa de novo','Emagrecer e perder peso de verdade','Voltar a usar as roupas que não fecham mais','Parar de me sentir estufada e pesada o dia todo','Me olhar no espelho e gostar do que vejo']},
  {id:'nome', input:{key:'nome', q:'Como você quer ser chamada no seu plano?', ph:'Seu primeiro nome'}},
  {id:'altura', range:{key:'altura', q:'Qual é a sua altura?', min:140, max:190, val:160, un:'cm'}},
  {id:'peso', range:{key:'peso', q:'Qual é o seu peso hoje?', min:40, max:150, val:72, un:'kg'}},
  {id:'meta', range:{key:'meta', q:'Qual peso você gostaria de ver na balança?', min:40, max:150, val:()=>Math.max(40,(S.peso||72)-8), un:'kg'}},
- {id:'esp_meta', mirror(){
+ {id:'esp_meta', icon:'🎯', mirror(){
    const h=(S.altura||160)/100, imc=(S.peso||72)/(h*h);
-   const pos=Math.min(97,Math.max(2,(imc-15)/(40-15)*100));
-   const scale=`<div class="imc"><div class="scale"><div class="pin" style="left:${pos}%"></div></div><div class="lbl"><span>Abaixo</span><span>Normal</span><span>Sobrepeso</span><span>Obesidade</span></div><p class="note">Seu IMC: <b>${imc.toFixed(1).replace('.',',')}</b></p></div>`;
-   if(imc<25) return `<p><b>${nome()}</b>, seu peso está dentro da faixa saudável.</p><p>O que está te incomodando provavelmente é <b>inchaço</b>, e inchaço se resolve.</p>${scale}`;
-   return `<p><b>${nome()}</b>, sua meta é <b>${S.meta} kg</b>. Ela é possível, e o primeiro passo não é perder peso: é <b>desinchar</b>.</p><p>Quando a barriga desincha, a balança e as roupas começam a responder mais rápido.</p>${scale}`;
+   const pos=Math.min(97,Math.max(3,(imc-15)/(40-15)*100));
+   const scale=`<div class="imc"><div class="scale"><div class="pin" style="left:3%" data-left="${pos}"></div></div><div class="lbl"><span>Abaixo</span><span>Normal</span><span>Sobrepeso</span><span>Obesidade</span></div><p class="note">Seu IMC: <b>${imc.toFixed(1).replace('.',',')}</b></p></div>`;
+   if(imc<25) return `<p><b>${nome()}</b>, seu peso está dentro da faixa saudável.</p><p>O que está te incomodando provavelmente é <b class="hl">inchaço</b>, e inchaço se resolve.</p>${scale}`;
+   return `<p><b>${nome()}</b>, sua meta é <b class="hl">${S.meta} kg</b>. Ela é possível, e o primeiro passo não é perder peso: é <b>desinchar</b>.</p><p>Quando a barriga desincha, a balança e as roupas começam a responder mais rápido.</p>${scale}`;
  }},
- {id:'silhueta', tiles:{key:'silhueta', q:'Qual dessas silhuetas parece mais com a sua barriga hoje?', items:[['Levemente estufada',6],['Estufada',12],['Bem estufada',18],['Muito projetada',25]]}},
+ {id:'silhueta', tiles:{key:'silhueta', q:'Qual dessas silhuetas parece mais com a sua barriga hoje?', items:[['Levemente estufada',4],['Estufada',9],['Bem estufada',14],['Muito projetada',20]]}},
  {id:'onde', q:'Onde a sua barriga mais incha?', key:'onde', multi:true, opts:['Embaixo do umbigo (o “pochete”)','Em cima do umbigo, logo abaixo do peito','A barriga inteira fica dura e redonda','Na cintura e nas laterais']},
  {id:'quando', q:'Sua barriga amanhece mais lisa e vai inchando ao longo do dia?', key:'quando', opts:['Sim, de manhã está bem melhor e à noite pareço grávida','Às vezes, depende do que eu como','Não, ela fica igual o dia todo']},
- {id:'esp_quando', mirror(){
-   if((S.quando||'').startsWith('Não')) return `<p>Mesmo quando a barriga fica igual o dia todo, parte do volume costuma ser <b>inchaço “fixo”</b>: intestino que não esvazia por completo.</p><p>Vamos descobrir se é o seu caso.</p>`;
-   return `<p><b>${nome()}</b>, isso tem nome: <b class="acc">barriga de inchaço</b>.</p><p>Gordura não aparece e some no mesmo dia. Inchaço, sim. Se de manhã sua barriga é uma e à noite é outra, a maior parte do que te incomoda <b>não é gordura</b>.</p><p>E isso muda tudo, porque inchaço sai em dias, não em meses.</p>`;
+ {id:'esp_quando', icon:'💡', mirror(){
+   if((S.quando||'').startsWith('Não')) return `<p>Mesmo quando a barriga fica igual o dia todo, parte do volume costuma ser <b class="hl">inchaço “fixo”</b>: intestino que não esvazia por completo.</p><p>Vamos descobrir se é o seu caso.</p>`;
+   return `<p><b>${nome()}</b>, isso tem nome: <b class="hot">barriga de inchaço</b>.</p><p>Gordura não aparece e some no mesmo dia. Inchaço, sim. Se de manhã sua barriga é uma e à noite é outra, a maior parte do que te incomoda <b>não é gordura</b>.</p><p>E isso muda tudo, porque inchaço sai em dias, não em meses.</p>`;
  }},
  {id:'intestino', q:'Com que frequência você vai ao banheiro (evacuar)?', key:'intestino', opts:['Todo dia, sem esforço','Todo dia, mas sinto que não esvaziou tudo','A cada 2 ou 3 dias','Às vezes fico 4 dias ou mais']},
  {id:'gatilhos', q:'Depois de comer o quê você sente a barriga estufar?', key:'gatilhos', multi:true, opts:['Pão, massa e bolacha','Feijão','Leite e derivados','Refrigerante e bebida com gás','Doce','Estufo com quase tudo']},
- {id:'fato', mirror(){
-   return `<p>O <b>intestino lento</b> é uma das causas mais comuns de barriga estufada em mulheres.</p><p>Quando ele demora para esvaziar, o que fica parado fermenta, forma gases e empurra a barriga pra frente.</p>`;
+ {id:'fato', icon:'🔬', mirror(){
+   return `<p>O <b class="hot">intestino lento</b> é uma das causas mais comuns de barriga estufada em mulheres.</p><p>Quando ele demora para esvaziar, o que fica parado fermenta, forma gases e empurra a barriga pra frente.</p>`;
  }, dep:1},
  {id:'agua', q:'Quanta água você bebe por dia?', key:'agua', opts:['Quase nada, esqueço de beber','Uns 2 a 4 copos','Uns 5 a 8 copos','Mais de 2 litros']},
  {id:'fibra', q:'Quantas vezes por dia você come fruta, verdura, aveia, chia ou outras sementes?', key:'fibra', opts:['Quase nunca','1 vez','2 ou 3 vezes','Em todas as refeições']},
- {id:'ponte1', mirror(){
-   return `<p><b>${nome()}</b>, pelas suas respostas, seu intestino provavelmente está recebendo <b>bem menos fibra do que precisa</b>.</p><p>A recomendação para mulheres adultas é de pelo menos 25 g de fibra por dia, e a maioria fica muito abaixo disso sem perceber.</p><p>Antes de montar seu plano, ${nutri} gravou um vídeo curto explicando <b>por que a sua barriga estufa</b>, e por que as dietas que você já tentou podem ter piorado isso. Assista até o final: é ele que libera a próxima etapa.</p>`;
- }, btn:'ASSISTIR AGORA'},
+ {id:'ponte1', icon:'▶', mirror(){
+   return `<p><b>${nome()}</b>, pelas suas respostas, seu intestino provavelmente está recebendo <b class="hot">bem menos fibra do que precisa</b>.</p><p>A recomendação para mulheres adultas é de pelo menos 25 g de fibra por dia, e a maioria fica muito abaixo disso sem perceber.</p><p>Antes de montar seu plano, ${nutri} preparou um vídeo curto explicando <b>por que a sua barriga estufa</b>. Assista até o final: é ele que libera a próxima etapa.</p>`;
+ }, btn:'Assistir agora'},
  {id:'vsl1', video:1},
  {id:'tentou', q:'O que você já tentou pra se livrar da barriga?', key:'tentou', multi:true, opts:['Dieta restritiva ou low carb','Jejum intermitente','Chás e detox','Academia ou abdominais','Remédio ou caneta','Nunca tentei nada a sério']},
- {id:'esp_tentou', mirror(){
+ {id:'esp_tentou', icon:'🤍', mirror(){
    const t=(S.tentou||[]); const first=(t[0]||'').toLowerCase();
    if(t.length===1 && t[0].startsWith('Nunca')) return `<p>Melhor assim, <b>${nome()}</b>: você vai começar pelo caminho certo, sem os erros que travam o intestino.</p>`;
-   let x=`<p><b>${nome()}</b>, você tentou <b>${esc(first)}</b> e a barriga continuou ali. Isso não quer dizer que você é o problema.</p><p>Quase todas essas estratégias cortam comida, e cortar comida corta fibra. <b>Nenhuma delas tratou o intestino.</b> É por isso que o resultado não veio, ou veio e foi embora.</p>`;
+   let x=`<p><b>${nome()}</b>, você tentou <b>${esc(first)}</b> e a barriga continuou ali. Isso não quer dizer que você é o problema.</p><p>Quase todas essas estratégias cortam comida, e cortar comida corta fibra. <b class="hl">Nenhuma delas tratou o intestino.</b> É por isso que o resultado não veio, ou veio e foi embora.</p>`;
    if(t.includes('Academia ou abdominais')) x+=`<p>E abdominal fortalece o músculo, mas não tira o gás que está empurrando a barriga de dentro pra fora.</p>`;
    return x;
  }},
@@ -264,10 +460,10 @@ const SCREENS = [
  {id:'estresse', q:'No dia a dia, você se sente…', key:'estresse', opts:['Tranquila na maior parte do tempo','Estressada de vez em quando','Ansiosa quase sempre','No limite']},
  {id:'hormonio', when:faixa40, q:'Em que fase você está?', key:'hormonio', opts:['Ciclo regular','Ciclo irregular','Na menopausa ou perto dela','Prefiro não responder']},
  {id:'naoabre', q:'Do que você NÃO quer abrir mão?', key:'naoabre', multi:true, opts:['Pão','Café com açúcar','Doce depois do almoço','Arroz e feijão','Fim de semana livre']},
- {id:'esp_naoabre', mirror(){
+ {id:'esp_naoabre', icon:'🍞', mirror(){
    const it=(S.naoabre||[]).map(s=>s.toLowerCase());
    const lista = it.length? it.join(', ').replace(/, ([^,]*)$/,' e $1') : 'o que você gosta';
-   return `<p>Ótima notícia, <b>${nome()}</b>: o Truque da Fibra <b>não é dieta de cortar</b>. É de acrescentar.</p><p>Você vai continuar comendo <b>${esc(lista)}</b>. O que muda é o que entra junto, e em que ordem.</p>`;
+   return `<p>Ótima notícia, <b>${nome()}</b>: o Truque da Fibra <b class="hl">não é dieta de cortar</b>. É de acrescentar.</p><p>Você vai continuar comendo <b>${esc(lista)}</b>. O que muda é o que entra junto, e em que ordem.</p>`;
  }, dep:2},
  {id:'tempodia', q:'Quanto tempo por dia você consegue dedicar a você?', key:'tempodia', opts:['5 minutos','10 a 15 minutos','20 minutos ou mais'], after:'Perfeito. O plano básico leva menos de 5 minutos por dia.'},
  {id:'espelho', q:'Como você se sente quando se olha no espelho de lado?', key:'emocao', opts:['Frustrada','Envergonhada','Evito me olhar','Indiferente, só quero me sentir mais leve']},
@@ -282,19 +478,23 @@ const SCREENS = [
 ];
 
 /* ---------------- motor ---------------- */
-let idx = 0;
+let idx = 0, busy=false;
 const visible = () => SCREENS.filter(s=>!s.when || s.when());
 function progress(){
   const v=visible(); const i=v.indexOf(SCREENS[idx]);
-  const p=i/(v.length-1);
-  bar.style.width = (Math.pow(p,0.7)*100).toFixed(1)+'%';   // anda rápido no começo
+  bar.style.width = (Math.pow(i/(v.length-1),0.7)*100).toFixed(1)+'%';
 }
 function go(next){
-  if(next!==undefined){ idx=next; }
-  else { hist.push(idx); do{ idx++; } while(SCREENS[idx] && SCREENS[idx].when && !SCREENS[idx].when()); }
-  render();
+  if(busy) return; busy=true;
+  const cur=app.querySelector('.scr');
+  const doit=()=>{
+    if(next!==undefined){ idx=next; }
+    else { hist.push(idx); do{ idx++; } while(SCREENS[idx] && SCREENS[idx].when && !SCREENS[idx].when()); }
+    busy=false; render();
+  };
+  if(cur && !matchMedia('(prefers-reduced-motion: reduce)').matches){ cur.classList.add('out'); setTimeout(doit,340); } else doit();
 }
-backBtn.onclick=()=>{ if(!hist.length) return; idx=hist.pop(); render(); };
+backBtn.onclick=()=>{ if(!hist.length||busy) return; idx=hist.pop(); render(); };
 
 function render(){
   const s = SCREENS[idx];
@@ -302,9 +502,9 @@ function render(){
   document.getElementById('float').style.display = s.oferta ? 'block':'none';
   progress(); window.scrollTo(0,0);
   let h='';
-  if(s.render) h=s.render();
+  if(s.render) h=`<div class="glass tilt">${s.render()}</div>`;
   else if(s.opts) h=renderQ(s);
-  else if(s.mirror) h=`<div class="card mirror">${s.mirror()}</div>${s.dep!=null?dep(s.dep):''}<button class="btn" data-go>${s.btn||'CONTINUAR'}</button>`;
+  else if(s.mirror) h=`<div class="glass tilt mirror">${s.icon?`<div class="icon">${s.icon}</div>`:''}${s.mirror()}</div>${s.dep!=null?dep(s.dep):''}<button class="btn" data-go>${s.btn||'Continuar'}</button>`;
   else if(s.input) h=renderInput(s.input);
   else if(s.range) h=renderRange(s.range);
   else if(s.tiles) h=renderTiles(s.tiles);
@@ -315,73 +515,82 @@ function render(){
   else if(s.plano) h=renderPlano();
   else if(s.oferta) h=renderOferta();
   app.innerHTML=`<section class="scr">${h}</section>`;
-  bind(s);
+  bind(s); tiltBind();
+  const pin=app.querySelector('.imc .pin'); if(pin) setTimeout(()=>pin.style.left=pin.dataset.left+'%',350);
 }
 
 function renderQ(s){
   const sel = S[s.key];
   return `<h2>${s.q}</h2>${s.multi?'<p class="sub">Pode marcar mais de uma</p>':''}<div class="opts">${s.opts.map((o,i)=>{
     const on = s.multi ? (sel||[]).includes(o) : sel===o;
-    return `<button class="opt${on?' on':''}" data-i="${i}">${s.multi?'<span class="ck">✓</span>':''}<span>${o}</span></button>`;}).join('')}</div>
-    ${s.multi?`<button class="btn" data-next ${(sel||[]).length?'':'disabled'}>CONTINUAR</button>`:''}<p class="note" id="after"></p>`;
+    return `<button class="opt${s.multi?' multi':''}${on?' on':''}" data-i="${i}"><span class="orb">${on?'✓':''}</span><span>${o}</span></button>`;}).join('')}</div>
+    ${s.multi?`<button class="btn" data-next ${(sel||[]).length?'':'disabled'}>Continuar</button>`:''}<p class="note" id="after"></p>`;
 }
 function renderInput(c){
-  return `<h2>${c.q}</h2><input class="txt" id="inp" maxlength="24" autocomplete="given-name" placeholder="${c.ph}" value="${esc(S[c.key]||'')}"><button class="btn" data-next ${S[c.key]?'':'disabled'}>CONTINUAR</button>`;
+  return `<div class="glass tilt"><h2>${c.q}</h2><p class="sub">Seu plano vai ser montado com o seu nome.</p><input class="txt" id="inp" maxlength="24" autocomplete="given-name" placeholder="${c.ph}" value="${esc(S[c.key]||'')}"></div><button class="btn" data-next ${S[c.key]?'':'disabled'}>Continuar</button>`;
 }
 function renderRange(c){
   const v = S[c.key] || (typeof c.val==='function'?c.val():c.val);
   S[c.key]=v;
-  return `<h2>${c.q}</h2><div class="rng"><div class="val"><span id="rv">${v}</span><small>${c.un}</small></div><input type="range" id="rg" min="${c.min}" max="${c.max}" value="${v}" step="1"></div><button class="btn" data-next>CONTINUAR</button>`;
+  const p=((v-c.min)/(c.max-c.min)*100).toFixed(1);
+  return `<div class="glass tilt"><h2>${c.q}</h2><div class="rng"><div class="dial" id="dial" style="--p:${p}%"><div class="val"><span id="rv">${v}</span><small>${c.un}</small></div></div>
+  <input type="range" id="rg" min="${c.min}" max="${c.max}" value="${v}" step="1" aria-label="${c.q}"><div class="steps"><button data-s="-1" aria-label="menos">−</button><button data-s="1" aria-label="mais">+</button></div></div></div><button class="btn" data-next>Continuar</button>`;
 }
 function renderTiles(c){
   return `<h2>${c.q}</h2><div class="grid2">${c.items.map((t,i)=>`<button class="tile${S[c.key]===t[0]?' on':''}" data-i="${i}">${silh(t[1])}${t[0]}</button>`).join('')}</div>`;
 }
 
-/* mini-VSLs: com vídeo VTurb, mostra o player; sem vídeo, mostra o roteiro em stories */
+/* mini-VSLs: com vídeo VTurb, mostra o player; sem vídeo, mostra o roteiro em stories 3D */
 const V1 = [
- ['NÃO É GORDURA', ()=>`Se a sua barriga amanhece lisa e à noite parece que você está grávida de quatro meses, presta atenção: isso <b>não é gordura</b>. Gordura não aparece e some no mesmo dia.`],
- ['', ()=>`Nos próximos minutos eu vou te mostrar o que realmente está estufando a sua barriga, e por que a dieta que você fez pra resolver isso provavelmente deixou tudo pior.`],
- ['', ()=>`Muitas mulheres falam: “eu fecho a boca, faço dieta, passo vontade, e a barriga continua lá”. Escondem a barriga com a bolsa na foto. Desabotoam a calça embaixo da mesa depois do almoço.`],
- ['', ()=>`Se você se reconheceu, saiba de uma coisa: <b>não é falta de força de vontade</b>. Você estava lutando contra o inimigo errado.`],
- ['INTESTINO LENTO → FERMENTA → GÁS → BARRIGA ESTUFADA', ()=>`Quando o intestino demora pra esvaziar, o que ficou parado fermenta. Fermentação produz gás. O gás estica o intestino e empurra a sua barriga pra frente. É por isso que ela cresce ao longo do dia.`],
- ['', ()=>`E o que faz o intestino andar? <b>Fibra.</b> A recomendação é de pelo menos 25 gramas por dia, e a maioria das mulheres come bem menos que isso.`],
- ['O VILÃO', ()=>`Quando você entra numa dieta pra perder a barriga, o que você corta? Comida. Troca tudo por bolacha de arroz e produto light. Resultado: <b>menos fibra ainda</b>. O intestino trava de vez, e a barriga estufa mais.`],
- ['', ()=>`Você passou fome e piorou. Não porque você errou, mas porque te ensinaram o contrário do que funciona.`],
- ['A PROVA', ()=>`Amanhã de manhã, antes de comer, coloca a mão na barriga. Depois coloca de novo às seis da tarde. Essa diferença é inchaço, e inchaço sai rápido.`],
- ['O TRUQUE DA FIBRA', ()=>`As nossas avós não tinham barriga estufada, e não era por causa de academia. Era por uma coisa que elas faziam toda manhã, e que agora os americanos redescobriram com outro nome. Pra te mostrar a dose certa pro seu corpo, preciso de mais algumas respostas.`]
+ ['NÃO É GORDURA',1, ()=>`Se a sua barriga amanhece lisa e à noite parece que você está grávida de quatro meses, presta atenção: isso <b>não é gordura</b>. Gordura não aparece e some no mesmo dia.`],
+ ['',0, ()=>`Nos próximos minutos eu vou te mostrar o que realmente está estufando a sua barriga, e por que a dieta que você fez pra resolver isso provavelmente deixou tudo pior.`],
+ ['',0, ()=>`Muitas mulheres falam: “eu fecho a boca, faço dieta, passo vontade, e a barriga continua lá”. Escondem a barriga com a bolsa na foto. Desabotoam a calça embaixo da mesa depois do almoço.`],
+ ['',0, ()=>`Se você se reconheceu, saiba de uma coisa: <b>não é falta de força de vontade</b>. Você estava lutando contra o inimigo errado.`],
+ ['INTESTINO LENTO → GÁS → BARRIGA',1, ()=>`Quando o intestino demora pra esvaziar, o que ficou parado fermenta. Fermentação produz gás. O gás estica o intestino e empurra a sua barriga pra frente. É por isso que ela cresce ao longo do dia.`],
+ ['A CHAVE',0, ()=>`E o que faz o intestino andar? <b>Fibra.</b> A recomendação é de pelo menos 25 gramas por dia, e a maioria das mulheres come bem menos que isso.`],
+ ['O VILÃO',1, ()=>`Quando você entra numa dieta pra perder a barriga, o que você corta? Comida. Troca tudo por bolacha de arroz e produto light. Resultado: <b>menos fibra ainda</b>. O intestino trava de vez, e a barriga estufa mais.`],
+ ['',0, ()=>`Você passou fome e piorou. Não porque você errou, mas porque te ensinaram o contrário do que funciona.`],
+ ['A PROVA',0, ()=>`Amanhã de manhã, antes de comer, coloca a mão na barriga. Depois coloca de novo às seis da tarde. Essa diferença é inchaço, e inchaço sai rápido.`],
+ ['O TRUQUE DA FIBRA',0, ()=>`As nossas avós não tinham barriga estufada, e não era por causa de academia. Era por uma coisa que elas faziam toda manhã, e que agora os americanos redescobriram com outro nome. Pra te mostrar a dose certa pro seu corpo, preciso de mais algumas respostas.`]
 ];
 const V2 = [
- ['O QUE A VÓ FAZIA', ()=>`Lembra da coisa que as avós faziam toda manhã? Chia ou linhaça de molho na água, antes do café. Elas estavam alimentando o intestino.`],
- ['FIBERMAXXING', ()=>`Hoje, nos Estados Unidos, milhões de mulheres fazem o mesmo e deram outro nome: <b>fibermaxxing</b>. Aqui a gente chama de <b>Truque da Fibra</b>.`],
- ['COMER MAIS PRA BARRIGA DIMINUIR', ()=>`${nome()}, pra barriga diminuir você não vai comer menos. <b>Vai comer mais</b>: mais da fibra certa, na ordem certa. O intestino volta a andar, a fermentação para, o gás diminui e a barriga desincha.`],
- ['PASSO 1', ()=>`<b>Ao acordar: o gel da vó.</b> Um copo de água com uma colher de chia ou psyllium, de molho. Ele forma um gel que acorda o intestino logo cedo.`],
- ['PASSO 2', ()=>`<b>No almoço: a ordem do prato.</b> Primeiro salada e legumes, depois feijão e proteína, por último o arroz. A mesma comida, numa ordem diferente.`],
- ['PASSO 3', ()=>`<b>No fim da tarde: a gelatina saciante.</b> Uma gelatina com proteína e fibra segura a fome até o jantar. E 5 minutos de um movimento simples, encostada na parede, pra soltar o gás preso.`],
- ['IMPORTANTE', ()=>`Fibra se aumenta <b>aos poucos</b>, e sempre com água. Quem dobra a fibra de uma vez estufa mais. Por isso o plano sobe a dose dia a dia, no ritmo do seu corpo.`],
- ['O QUE VOCÊ VAI SENTIR', ()=>`Primeiro, o intestino volta a funcionar. Depois, a barriga para de crescer no fim da tarde e a calça começa a fechar sem prender a respiração. Em 21 dias, você olha de lado no espelho e vê outra barriga.`],
- ['SEU PLANO', ()=>`A dose de fibra, a água, as receitas e o movimento mudam de mulher pra mulher. Por isso o <b>Plano Desincha</b> é um aplicativo: ele libera um passo por dia, no seu ritmo, com base nas suas respostas.`]
+ ['O QUE A VÓ FAZIA',0, ()=>`Lembra da coisa que as avós faziam toda manhã? Chia ou linhaça de molho na água, antes do café. Elas estavam alimentando o intestino.`],
+ ['FIBERMAXXING',0, ()=>`Hoje, nos Estados Unidos, milhões de mulheres fazem o mesmo e deram outro nome: <b>fibermaxxing</b>. Aqui a gente chama de <b>Truque da Fibra</b>.`],
+ ['COMER MAIS PRA BARRIGA DIMINUIR',0, ()=>`${nome()}, pra barriga diminuir você não vai comer menos. <b>Vai comer mais</b>: mais da fibra certa, na ordem certa. O intestino volta a andar, a fermentação para, o gás diminui e a barriga desincha.`],
+ ['PASSO 1 · AO ACORDAR',0, ()=>`<b>O gel da vó.</b> Um copo de água com uma colher de chia ou psyllium, de molho. Ele forma um gel que acorda o intestino logo cedo.`],
+ ['PASSO 2 · NO ALMOÇO',0, ()=>`<b>A ordem do prato.</b> Primeiro salada e legumes, depois feijão e proteína, por último o arroz. A mesma comida, numa ordem diferente.`],
+ ['PASSO 3 · FIM DA TARDE',0, ()=>`<b>A gelatina saciante.</b> Uma gelatina com proteína e fibra segura a fome até o jantar. E 5 minutos de um movimento simples, encostada na parede, pra soltar o gás preso.`],
+ ['IMPORTANTE',1, ()=>`Fibra se aumenta <b>aos poucos</b>, e sempre com água. Quem dobra a fibra de uma vez estufa mais. Por isso o plano sobe a dose dia a dia, no ritmo do seu corpo.`],
+ ['O QUE VOCÊ VAI SENTIR',0, ()=>`Primeiro, o intestino volta a funcionar. Depois, a barriga para de crescer no fim da tarde e a calça começa a fechar sem prender a respiração. Em 21 dias, você olha de lado no espelho e vê outra barriga.`],
+ ['SEU PLANO',0, ()=>`A dose de fibra, a água, as receitas e o movimento mudam de mulher pra mulher. Por isso o <b>Plano Desincha</b> é um aplicativo: ele libera um passo por dia, no seu ritmo, com base nas suas respostas.`]
 ];
+function byline(){
+  const ini=(C.nutriNome||'N').trim()[0].toUpperCase();
+  return `<div class="by"><span class="av">${esc(ini)}</span>${esc(Nutri)}${C.nutriCrn?' · CRN '+esc(C.nutriCrn):''}</div>`;
+}
 function renderVideo(n){
   const id = n===1?C.video1:C.video2;
-  const titulo = n===1 ? 'Por que a sua barriga estufa' : `${nome()}, este é o Truque da Fibra`;
-  const by = `${Nutri}${C.nutriCrn?' · CRN '+esc(C.nutriCrn):''}`;
+  const titulo = n===1 ? 'Por que a sua barriga estufa' : `${nome()}, este é o <span class="hl">Truque da Fibra</span>`;
   if(id && C.vturbConta){
-    return `<h2>${titulo}</h2><p class="sub">${by}</p><div class="vid"><vturb-smartplayer id="vid-${esc(id)}" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer></div>
-    <p class="note" id="vwait">O botão para continuar aparece durante o vídeo.</p><button class="btn" data-go style="display:none" id="vbtn">${n===1?'CONTINUAR O TESTE':'VER MEU DIAGNÓSTICO'}</button>`;
+    return `<h2>${titulo}</h2>${byline()}<div class="vid"><vturb-smartplayer id="vid-${esc(id)}" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer></div>
+    <p class="note" id="vwait">O botão para continuar aparece durante o vídeo.</p><button class="btn" data-go style="display:none" id="vbtn">${n===1?'Continuar o teste':'Ver meu diagnóstico'}</button>`;
   }
-  return `<h2>${titulo}</h2><p class="sub">${by}</p><div class="story" id="story"></div>`;
+  return `<h2>${titulo}</h2>${byline()}<div class="deck" id="deck"></div>`;
 }
 function bindStory(n){
-  const L = n===1?V1:V2; let k=0; const el=document.getElementById('story');
-  const draw=()=>{
-    const [t,f]=L[k];
-    el.innerHTML=`<span class="tag">${n===1?'VÍDEO 1 DE 2':'VÍDEO 2 DE 2'}</span><div class="dots">${L.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>
-    ${t?`<div><span class="ost">${t}</span></div>`:''}<p>${f()}</p>
-    <div class="nav"><button id="sp" ${k===0?'style="visibility:hidden"':''}>‹</button><button id="sn">${k===L.length-1?(n===1?'CONTINUAR O TESTE ›':'VER MEU DIAGNÓSTICO ›'):'Próximo ›'}</button></div>`;
-    el.querySelector('#sp').onclick=()=>{k--;draw();};
-    el.querySelector('#sn').onclick=()=>{ if(k<L.length-1){k++;draw();} else go(); };
-  };
-  draw();
+  const L = n===1?V1:V2; let k=0; const deck=document.getElementById('deck');
+  deck.innerHTML = L.map((s,i)=>`<div class="story" data-k="${i}"><span class="tag">${n===1?'VÍDEO 1 DE 2':'VÍDEO 2 DE 2'}</span><div class="dots">${L.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
+    ${s[0]?`<span class="ost${s[1]?' pain':''}">${s[0]}</span>`:''}<p>${s[2]()}</p>
+    <div class="nav"><button class="pv" data-pv ${i===0?'style="visibility:hidden"':''}>‹ Voltar</button><button data-nx>${i===L.length-1?(n===1?'Continuar o teste ›':'Ver meu diagnóstico ›'):'Próximo ›'}</button></div></div>`).join('');
+  const cards=[...deck.children];
+  const lay=()=>cards.forEach((c,i)=>{ c.className='story'+(i<k?' gone':i===k+1?' back1':i>k+1?' back2':''); c.style.zIndex=100-i; c.style.pointerEvents=i===k?'auto':'none'; c.style.visibility=(i>k+2)?'hidden':'visible'; });
+  lay();
+  deck.addEventListener('click',e=>{
+    if(e.target.closest('[data-nx]')){ if(k<L.length-1){k++;lay();} else go(); }
+    else if(e.target.closest('[data-pv]')){ if(k>0){k--;lay();} }
+  });
+  let sx=null; deck.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  deck.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; if(dx<-50&&k<L.length-1){k++;lay();} else if(dx>50&&k>0){k--;lay();} sx=null; });
 }
 function bindVturb(){
   const s=document.createElement('script');
@@ -391,30 +600,31 @@ function bindVturb(){
 }
 
 function renderCommit(){
-  return `<div class="card mirror"><p><b>${nome()}</b>, seu plano está quase pronto. Só uma pergunta antes:</p><p><b>Você se compromete a seguir o plano por 5 minutos por dia, durante 21 dias, pra chegar ${evento().data?'no '+evento().nome:'ao fim dos 21 dias'} com a barriga desinchada?</b></p></div>
-  <button class="btn" data-commit="sim">SIM, EU ME COMPROMETO</button><button class="btn ghost" data-commit="tentar">Vou tentar</button><p class="note" id="after"></p>`;
+  return `<div class="glass tilt mirror center"><div class="icon">🤝</div><p><b>${nome()}</b>, seu plano está quase pronto. Só uma pergunta antes:</p><p style="font-size:20px"><b>Você se compromete a seguir o plano por 5 minutos por dia, durante 21 dias, pra chegar ${evento().data?'no <span class="hl">'+evento().nome+'</span>':'ao fim dos 21 dias'} com a barriga desinchada?</b></p></div>
+  <button class="btn" data-commit="sim">Sim, eu me comprometo</button><button class="btn ghost" data-commit="tentar">Vou tentar</button><p class="note" id="after"></p>`;
 }
 
 function renderLoading(){
-  return `<h2>Montando o Plano Desincha de ${nome()}…</h2><div class="load">
-  ${['Analisando seu intestino e seus gatilhos de inchaço','Calculando sua dose de fibra e de água','Montando seu cardápio e seus 21 dias'].map((t,i)=>`<div class="row"><span>${t}<em id="p${i}">0%</em></span><div class="trk"><b id="b${i}"></b></div></div>`).join('')}</div>${dep(0)}`;
+  return `<div class="glass"><h2>Montando o Plano Desincha de ${nome()}</h2><div class="ring"><i></i><i></i><i></i><span id="pct">0%</span></div><div class="load">
+  ${['Analisando seu intestino e seus gatilhos','Calculando sua dose de fibra e de água','Montando seu cardápio e seus 21 dias'].map((t,i)=>`<div class="row"><span>${t}<em id="p${i}">0%</em></span><div class="trk"><b id="b${i}"></b></div></div>`).join('')}</div></div>${dep(0)}`;
 }
 const POPS=['Você costuma beliscar no fim da tarde?','Você prefere receitas rápidas, de até 5 minutos?','Você quer receber lembretes no celular?'];
 function runLoading(){
-  let i=0;
+  let i=0; const pct=document.getElementById('pct');
   const step=()=>{
-    if(i>2){ setTimeout(()=>go(),600); return; }
+    if(i>2){ setTimeout(()=>go(),700); return; }
     let p=0; const b=document.getElementById('b'+i), e=document.getElementById('p'+i);
+    const tick=()=>{ b.style.width=p+'%'; e.textContent=p+'%'; pct.textContent=Math.round((i*100+p)/3)+'%'; };
     const t=setInterval(()=>{
-      p+=2; b.style.width=p+'%'; e.textContent=p+'%';
-      if(p===50){ clearInterval(t); ask(POPS[i], ()=>{ const t2=setInterval(()=>{ p+=2; b.style.width=p+'%'; e.textContent=p+'%'; if(p>=100){clearInterval(t2); i++; step();} },40); }); }
+      p+=2; tick();
+      if(p===50){ clearInterval(t); ask(POPS[i], ()=>{ const t2=setInterval(()=>{ p+=2; tick(); if(p>=100){clearInterval(t2); i++; step();} },40); }); }
     },40);
   };
   step();
 }
 function ask(q,cb){
   const m=document.createElement('div'); m.className='modal';
-  m.innerHTML=`<div class="box"><h3>${q}</h3><div class="row2"><button class="btn" data-a="Sim">Sim</button><button class="btn" data-a="Não" style="background:#8a837c;box-shadow:0 6px 0 #6b655f">Não</button></div></div>`;
+  m.innerHTML=`<div class="glass"><h3>${q}</h3><div class="row2"><button class="btn" data-a="Sim">Sim</button><button class="btn no" data-a="Não">Não</button></div></div>`;
   document.body.appendChild(m);
   m.querySelectorAll('button').forEach(b=>b.onclick=()=>{ S['pop_'+q]=b.dataset.a; m.remove(); cb(); });
 }
@@ -429,40 +639,43 @@ function renderDiag(){
   const T=tipo(); S.tipo=T.n;
   const fib = ({'Quase nunca':14,'1 vez':28,'2 ou 3 vezes':48,'Em todas as refeições':66})[S.fibra]||30;
   const inch = (S.quando||'').startsWith('Sim')?88:(S.quando||'').startsWith('Às')?70:55;
-  const ind=(l,v,c,txt)=>`<div class="r"><span>${l}<em style="color:${c}">${txt}</em></span><div class="t"><b style="width:${v}%;background:${c}"></b></div></div>`;
-  return `<p class="sub" style="margin-top:8px">${nome()}, seu tipo de barriga é:</p><div style="text-align:center"><span class="typebadge">${T.n}</span></div>
-  <div class="card"><div class="prof">
-   <div><b>Idade</b>${esc(S.idade||'')}</div><div><b>Altura</b>${S.altura||''} cm</div>
-   <div><b>Peso hoje</b>${S.peso||''} kg</div><div><b>Meta</b>${S.meta||''} kg</div>
-   <div><b>Incha mais</b>${esc((S.onde||['—'])[0].replace(/\s*\(.*\)/,''))}</div><div><b>Sono</b>${esc(S.sono||'—')}</div></div>
-   <p style="margin-top:14px">${T.t}</p>
-   <div class="ind">${ind('Nível de inchaço',inch,'#e25555',inch>80?'Alto':'Moderado')}${ind('Consumo de fibra',fib,'#f0a33a',fib<40?'Baixo':'Médio')}${ind('Potencial de resposta ao plano',90,'#2f8f5b','Alto')}</div></div>
-  <button class="btn" data-go>VER MEU PLANO</button>`;
+  const g=(l,v,c,txt)=>`<div><div class="gauge" style="--c:${c};--v:${v}"><b>${txt}</b></div><div class="gl">${l}</div></div>`;
+  return `<div class="glass tilt center"><p class="sub">${nome()}, seu tipo de barriga é</p><div class="badge3d">${T.n}</div>
+   <div class="gauges">${g('Nível de inchaço',inch,'#e53935',inch>80?'Alto':'Médio')}${g('Consumo de fibra',fib,'#f5a623',fib<40?'Baixo':'Médio')}${g('Resposta ao plano',90,'#5a9675','Alta')}</div></div>
+  <div class="glass" style="margin-top:14px"><div class="prof">
+   <div><small>Idade</small>${esc(S.idade||'')}</div><div><small>Altura</small>${S.altura||''} cm</div>
+   <div><small>Peso hoje</small>${S.peso||''} kg</div><div><small>Meta</small>${S.meta||''} kg</div>
+   <div><small>Incha mais</small>${esc((S.onde||['—'])[0].replace(/\s*\(.*\)/,''))}</div><div><small>Sono</small>${esc(S.sono||'—')}</div></div>
+   <p style="margin-top:16px">${T.t}</p></div>
+  <button class="btn" data-go>Ver meu plano</button>`;
 }
 function renderPlano(){
   const ev=evento();
   const fim = ev.data ? ev.nome : 'Dia 21';
   const nao=(S.naoabre||[]).map(s=>s.toLowerCase()).join(', ') || 'o que você gosta';
-  return `<h2>Seu Plano Desincha ${ev.data?esc(ev.nome):''} está pronto</h2>
-  <div class="card chart"><svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Curva ilustrativa do inchaço caindo até a data-alvo">
-   <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e25555"/><stop offset=".5" stop-color="#f0a33a"/><stop offset="1" stop-color="#2f8f5b"/></linearGradient></defs>
-   <line x1="20" y1="140" x2="305" y2="140" stroke="#ece4da" stroke-width="2"/>
-   <path d="M30 35 C 110 45, 150 110, 295 122" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
-   <circle cx="30" cy="35" r="8" fill="#e25555"/><circle cx="295" cy="122" r="9" fill="#2f8f5b"/>
-   <text x="30" y="20" font-size="13" font-weight="800" fill="#23201d" text-anchor="start">Barriga hoje</text>
-   <text x="295" y="106" font-size="13" font-weight="800" fill="#2f8f5b" text-anchor="end">Barriga desinchada</text>
-   <text x="30" y="160" font-size="12" fill="#6f6760" text-anchor="start">Hoje</text>
-   <text x="160" y="160" font-size="12" fill="#6f6760" text-anchor="middle">Dia 7</text>
-   <text x="295" y="160" font-size="12" font-weight="800" fill="#23201d" text-anchor="end">${esc(fim)}</text></svg>
+  return `<h2>Seu Plano Desincha ${ev.data?`<span class="hl">${esc(ev.nome)}</span>`:''} está pronto</h2>
+  <div class="glass tilt chart"><svg viewBox="0 0 320 180" role="img" aria-label="Curva ilustrativa do inchaço caindo até a data-alvo">
+   <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#e53935"/><stop offset=".5" stop-color="#f5a623"/><stop offset="1" stop-color="#5a9675"/></linearGradient>
+   <linearGradient id="fg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(127,179,148,.3)"/><stop offset="1" stop-color="rgba(127,179,148,0)"/></linearGradient>
+   <filter id="gw"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <path d="M30 40 C 110 50, 150 115, 295 127 L295 150 L30 150 Z" fill="url(#fg)"/>
+   <line x1="20" y1="150" x2="305" y2="150" stroke="rgba(122,80,90,.2)" stroke-width="1.5"/>
+   <path class="line" d="M30 40 C 110 50, 150 115, 295 127" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round" filter="url(#gw)"/>
+   <circle cx="30" cy="40" r="8" fill="#e53935"/><circle cx="295" cy="127" r="10" fill="#5a9675" filter="url(#gw)"/>
+   <text x="30" y="24" font-size="13" font-weight="800" fill="#3b2b31">Barriga hoje</text>
+   <text x="295" y="110" font-size="13" font-weight="800" fill="#5a9675" text-anchor="end">Barriga desinchada</text>
+   <text x="30" y="170" font-size="12" fill="#7d6a71">Hoje</text>
+   <text x="160" y="170" font-size="12" fill="#7d6a71" text-anchor="middle">Dia 7</text>
+   <text x="295" y="170" font-size="12" font-weight="800" fill="#3b2b31" text-anchor="end">${esc(fim)}</text></svg>
    <p class="note">Ilustração. O ritmo varia de pessoa pra pessoa.</p></div>
-  <div class="days">
+  <div class="glass"><div class="tl">
    <div><b>Dias 1 a 3:</b> o gel da vó em meia dose e a ordem do prato. Objetivo: o intestino voltar a andar.</div>
    <div><b>Dias 4 a 7:</b> dose completa e a gelatina saciante às 17h. Objetivo: a barriga parar de crescer no fim da tarde.</div>
-   <div><b>Dias 8 a 21:</b> cardápio completo, com ${esc(nao)} incluídos, e 5 minutos de movimento na parede.</div></div>
-  <button class="btn acc" data-go>QUERO COMEÇAR MEU PLANO</button>`;
+   <div><b>Dias 8 a 21:</b> cardápio completo, com ${esc(nao)} incluídos, e 5 minutos de movimento na parede.</div></div></div>
+  <button class="btn buy" data-go>Quero começar meu plano</button>`;
 }
 function prazo(){
-  const ev=evento(); if(!ev.data) return `Comece hoje: cada dia que passa é um dia a menos de barriga leve.`;
+  const ev=evento(); if(!ev.data) return `Comece hoje: cada dia conta pra sua barriga ficar mais leve.`;
   const lim=new Date(ev.data); lim.setDate(lim.getDate()-21);
   if(lim<hoje) return `Faltam menos de 21 dias para o ${ev.nome}: comece hoje pra aproveitar cada dia.`;
   return `Pra fechar os 21 dias até o ${ev.nome}, seu plano precisa começar até <b>${fmt(lim)}</b>.`;
@@ -471,29 +684,29 @@ function renderOferta(){
   const ev=evento();
   const anc = C.consultaNutri ? `<p class="anc">Uma consulta com nutricionista para montar um plano assim custa a partir de ${esc(C.consultaNutri)}.</p>`:'';
   const deps = C.depoimentos.map((_,i)=>dep(i)).join('');
-  return `<div class="offer"><h1>${nome()}, seu Plano Desincha ${ev.data?esc(ev.nome):''} está reservado</h1>
+  return `<div class="center"><span class="eyebrow">Plano reservado</span></div><h1>${nome()}, seu Plano Desincha ${ev.data?`<span class="hl">${esc(ev.nome)}</span>`:''} está pronto</h1>
   <p class="sub">21 dias pra desinchar a barriga com o Truque da Fibra, sem dieta da fome e sem cortar o que você gosta.</p>
-  <div class="app"><div class="scr2"><h4>Olá, ${nome()} 👋</h4><p style="font-size:12px;color:#6f6760">${esc(S.tipo||'')}</p>
-   <div class="d">Dia 1 · Gel da vó <span>▶</span></div><div class="d lk">Dia 2 · Ordem do prato <span>🔒</span></div><div class="d lk">Dia 3 · Gelatina saciante <span>🔒</span></div><div class="d lk">… até o dia 21 <span>🔒</span></div></div></div>
-  <div class="card"><h2 style="margin-top:0">O que tem no seu app</h2><ul>
+  <div class="phone"><div class="scrn"><div class="notch"></div><h4>Olá, ${nome()} 👋</h4><p class="tp">${esc(S.tipo||'')}</p>
+   <div class="d on">Dia 1 · Gel da vó <span>▶</span></div><div class="d lk">Dia 2 · Ordem do prato <span>🔒</span></div><div class="d lk">Dia 3 · Gelatina saciante <span>🔒</span></div><div class="d lk">… até o dia 21 <span>🔒</span></div></div><div class="glare"></div></div>
+  <div class="glass tilt"><h2>O que tem no seu app</h2><ul class="list">
    <li>Plano de 21 dias, um passo liberado por dia</li><li>Dose de fibra e de água calculada para o seu peso</li>
    <li>Receitas do gel da vó, da gelatina saciante e de cafés da manhã com fibra</li><li>Guia da ordem do prato, com exemplos de almoço</li>
    <li>Movimentos de 5 minutos na parede para soltar o gás</li><li>Diário da barriga: foto e medida nos dias 1, 7, 14 e 21</li><li>Lembretes no celular</li></ul>
    ${anc}
    <div class="price"><div class="v"><small>R$</small>${esc(C.preco)}</div>${C.parcelas?`<p class="anc">${esc(C.parcelas)}</p>`:''}<p class="anc">pagamento único · acesso imediato</p></div>
-   <button class="btn acc" data-buy>COMEÇAR MEU PLANO AGORA</button>
-   <p class="timer">${prazo()}</p></div>
-  <div class="card"><h2 style="margin-top:0">E você ainda recebe</h2><ul><li><b>Cardápio Anti-Estufamento das Festas</b>: pra aproveitar Natal e Réveillon sem acordar inchada</li><li><b>Lista de Compras do Truque da Fibra</b>: tudo o que você precisa, achado em qualquer mercado</li></ul></div>
-  <div class="card gar"><div class="seal">7 DIAS DE GARANTIA</div><p>Se você não sentir a barriga mais leve, devolvemos 100% do valor, sem perguntas. É só pedir dentro de 7 dias.</p></div>
+   <button class="btn buy" data-buy>Começar meu plano agora</button>
+   <div class="deadline"><i></i><span>${prazo()}</span></div></div>
+  <div class="glass"><h2>E você ainda recebe</h2><ul class="list"><li><b>Cardápio Anti-Estufamento das Festas</b>: pra aproveitar Natal e Réveillon sem acordar inchada</li><li><b>Lista de Compras do Truque da Fibra</b>: tudo o que você precisa, achado em qualquer mercado</li></ul></div>
+  <div class="glass gar"><div class="seal"><span>7 DIAS<br>DE<br>GARANTIA</span></div><p>Se você não sentir a barriga mais leve, devolvemos 100% do valor, sem perguntas. É só pedir dentro de 7 dias.</p></div>
   ${deps}
-  <h2>Perguntas frequentes</h2>
+  <h2 style="margin-top:26px">Perguntas frequentes</h2>
   <details><summary>Funciona pra quem tem intestino muito preso?</summary><p>Sim. É o tipo que mais costuma responder. A dose de fibra sobe aos poucos, sempre com água.</p></details>
   <details><summary>Tenho mais de 50 anos, serve pra mim?</summary><p>Sim. O plano se adapta à sua idade e ao seu ritmo, sem exercício pesado.</p></details>
   <details><summary>Vou passar fome?</summary><p>Não. O plano é de acrescentar, não de cortar.</p></details>
   <details><summary>Preciso de academia?</summary><p>Não. São 5 minutos em casa.</p></details>
   <details><summary>Tenho doença intestinal ou uso remédio. Posso fazer?</summary><p>Converse com o seu médico antes de aumentar a fibra.</p></details>
-  <button class="btn acc" data-buy>COMEÇAR MEU PLANO AGORA</button>
-  <p class="foot">Este conteúdo é educativo e não substitui acompanhamento médico ou nutricional. Resultados variam de pessoa para pessoa.<br><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></p></div>`;
+  <button class="btn buy" data-buy>Começar meu plano agora</button>
+  <p class="foot">Este conteúdo é educativo e não substitui acompanhamento médico ou nutricional. Resultados variam de pessoa para pessoa.<br><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></p>`;
 }
 
 function buy(){
@@ -503,6 +716,21 @@ function buy(){
 }
 document.getElementById('floatBtn').onclick=buy;
 
+/* inclinação 3D dos cards com o dedo, o mouse ou o giroscópio */
+let gx=0, gy=0;
+addEventListener('deviceorientation',e=>{ if(e.gamma==null) return; gx=Math.max(-1,Math.min(1,e.gamma/25)); gy=Math.max(-1,Math.min(1,(e.beta-50)/25)); applyGyro(); },{passive:true});
+function applyGyro(){ app.querySelectorAll('.tilt').forEach(el=>{ if(el.dataset.hover) return; el.style.transform=`rotateY(${gx*5}deg) rotateX(${-gy*4}deg)`; }); }
+function tiltBind(){
+  app.querySelectorAll('.tilt').forEach(el=>{
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      el.dataset.hover=1; el.style.transform=`rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*7}deg) translateZ(10px)`;
+      el.style.setProperty('--mx',(x*100)+'%'); el.style.setProperty('--my',(y*100)+'%');
+    });
+    el.addEventListener('pointerleave',()=>{ delete el.dataset.hover; el.style.transform=''; });
+  });
+}
+
 function bind(s){
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go());
   app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=buy);
@@ -511,11 +739,12 @@ function bind(s){
       const o=s.opts[+b.dataset.i];
       if(s.multi){
         const a=S[s.key]=S[s.key]||[]; const j=a.indexOf(o); j<0?a.push(o):a.splice(j,1);
-        b.classList.toggle('on'); app.querySelector('[data-next]').disabled=!a.length;
+        b.classList.toggle('on'); b.querySelector('.orb').textContent=b.classList.contains('on')?'✓':'';
+        app.querySelector('[data-next]').disabled=!a.length;
       } else {
-        S[s.key]=o; app.querySelectorAll('.opt').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+        S[s.key]=o; app.querySelectorAll('.opt').forEach(x=>{x.classList.remove('on');x.querySelector('.orb').textContent='';}); b.classList.add('on'); b.querySelector('.orb').textContent='✓';
         if(s.after){ document.getElementById('after').textContent=s.after; setTimeout(()=>go(),1400); }
-        else setTimeout(()=>go(),280);
+        else setTimeout(()=>go(),320);
       }
     });
     const n=app.querySelector('[data-next]'); if(n) n.onclick=()=>go();
@@ -525,17 +754,19 @@ function bind(s){
     i.oninput=()=>{ S[s.input.key]=i.value.trim().split(/\s+/)[0]||''; n.disabled=!S[s.input.key]; };
     i.onkeydown=e=>{ if(e.key==='Enter' && S[s.input.key]) go(); };
     n.onclick=()=>go();
-    setTimeout(()=>i.focus(),300);
+    setTimeout(()=>i.focus(),500);
   }
   if(s.range){
-    const r=document.getElementById('rg'), v=document.getElementById('rv');
-    r.oninput=()=>{ S[s.range.key]=+r.value; v.textContent=r.value; };
+    const r=document.getElementById('rg'), v=document.getElementById('rv'), d=document.getElementById('dial');
+    const set=val=>{ val=Math.max(s.range.min,Math.min(s.range.max,val)); S[s.range.key]=val; r.value=val; v.textContent=val; d.style.setProperty('--p',((val-s.range.min)/(s.range.max-s.range.min)*100)+'%'); };
+    r.oninput=()=>set(+r.value);
+    app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(S[s.range.key]+(+b.dataset.s)));
     app.querySelector('[data-next]').onclick=()=>go();
   }
   if(s.tiles){
-    app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{ S[s.tiles.key]=s.tiles.items[+b.dataset.i][0]; b.classList.add('on'); setTimeout(()=>go(),280); });
+    app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{ S[s.tiles.key]=s.tiles.items[+b.dataset.i][0]; app.querySelectorAll('.tile').forEach(x=>x.classList.remove('on')); b.classList.add('on'); setTimeout(()=>go(),320); });
   }
-  if(s.video){ if(document.getElementById('story')) bindStory(s.video); else bindVturb(); }
+  if(s.video){ if(document.getElementById('deck')) bindStory(s.video); else bindVturb(); }
   if(s.commit){
     app.querySelectorAll('[data-commit]').forEach(b=>b.onclick=()=>{
       S.compromisso=b.dataset.commit;
