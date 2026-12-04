@@ -729,10 +729,10 @@ function renderPlano(){
   <button class="btn buy" data-go>Quero começar meu plano</button>`;
 }
 function prazo(){
-  const ev=evento(); if(!ev.data) return `Comece hoje: cada dia conta pra sua barriga ficar mais leve.`;
-  const lim=new Date(ev.data); lim.setDate(lim.getDate()-21);
-  if(lim<hoje) return `Faltam menos de 21 dias para o ${ev.nome}: comece hoje pra aproveitar cada dia.`;
-  return `Pra fechar os 21 dias até o ${ev.nome}, seu plano precisa começar até <b>${fmt(lim)}</b>.`;
+  const ev=evento(); const dia=`<b>hoje, ${fmt(hoje)}</b>`;
+  const em={'Réveillon':'no Réveillon','Férias':'nas férias','Carnaval':'no Carnaval'}[ev.nome];
+  if(!em) return `Pra ver sua barriga plana e desinchada, você precisa começar ${dia}.`;
+  return `Pra chegar ${em} com a barriga plana, lisa e desinchada, você precisa começar ${dia}.`;
 }
 function renderOferta(){
   const ev=evento();
