@@ -160,6 +160,16 @@ b,strong{font-weight:800}
 @keyframes ping{to{box-shadow:0 0 0 10px rgba(229,57,53,0)}}
 @keyframes blink{50%{opacity:.35}}
 
+.ba{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 4px}
+.bf{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 34px -18px rgba(150,90,95,.6);animation:baf 6s ease-in-out infinite}
+.bf.b2{animation-delay:-3s}
+@keyframes baf{0%,100%{transform:perspective(700px) rotateY(6deg) translateY(0)}50%{transform:perspective(700px) rotateY(-6deg) translateY(-6px)}}
+.bf img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.tg{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;white-space:nowrap;font-size:11.5px;font-weight:800;color:#fff;padding:7px 6px;border-radius:12px}
+.tg.red{background:linear-gradient(90deg,#ef5350,var(--red2))}
+.tg.grn{background:linear-gradient(90deg,var(--sage),var(--sage2))}
+.arr{position:absolute;left:50%;top:44%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(135deg,#ffb59c,var(--coral));box-shadow:0 8px 18px -6px rgba(232,106,60,.7);z-index:2;animation:pulse 2.4s infinite}
+.ilus{font-size:11px;color:#a8979c;text-align:center;margin-top:4px}
 /* hero 3D: mulheres */
 .hero3d{position:relative;height:300px;margin:6px auto 0;transform-style:flat;transform:translateZ(0);isolation:isolate}
 .hero3d img{display:block;max-height:300px;margin:0 auto;filter:drop-shadow(0 24px 24px rgba(150,90,95,.35))}
@@ -449,10 +459,10 @@ function woman(sk,hr,tp,bt){
 }
 function hero(){
   if(C.heroImg) return `<div class="hero3d"><img src="${esc(C.heroImg)}" alt=""></div>`;
-  return `<div class="hero3d"><div class="halo"></div><div class="ringo"></div><div class="floor"></div>
-  <div class="wo w2">${woman('#8d5a44','#2b1a14','#f4a7b9','#6b5a8e')}</div>
-  <div class="wo w3">${woman('#f1c6a8','#b5793f','#a8d5ba','#4d6a73')}</div>
-  <div class="wo w1">${woman('#d9a07e','#3a2418','#f28a6f','#3b2b31')}</div></div>`;
+  return `<div class="ba"><figure class="bf b1"><img src="img/inchada.webp" alt="Barriga inchada" width="360" height="480"><figcaption class="tg red">Barriga inchada</figcaption></figure>
+  <div class="arr">➜</div>
+  <figure class="bf b2"><img src="img/desinchada.webp" alt="Barriga desinchada" width="360" height="480"><figcaption class="tg grn">Barriga desinchada</figcaption></figure></div>
+  <p class="ilus">Imagens ilustrativas</p>`;
 }
 const SCREENS = [
  {id:'intro', render(){
