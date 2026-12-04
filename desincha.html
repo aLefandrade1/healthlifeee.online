@@ -32,7 +32,15 @@ window.CFG = {
   heroImg: "",
   // Depoimentos REAIS. Vazio = os blocos de depoimento não aparecem.
   // Formato: { nome: "Ana", idade: 42, texto: "...", foto: "url opcional" }
-  depoimentos: []
+  depoimentos: [],
+  // Logo em imagem (URL). Vazio = logo em SVG embutida.
+  logoImg: "",
+  // PROVAS SOCIAIS REAIS (aba "Resultados"). Use só clientes reais, com autorização.
+  // Vídeo: { video: "https://.../depo1.mp4", poster: "capa.jpg", nome: "Ana", idade: 42, texto: "legenda curta" }
+  //    ou  { vturb: "ID-do-player", nome: "Ana", texto: "..." }
+  provasVideo: [],
+  // Foto / print: { img: "https://.../print1.jpg", nome: "Ana", idade: 42, texto: "legenda curta" }
+  provasFoto: []
 };
 /* =============================================================== */
 if (CFG.utmifyPixelId) {
@@ -72,7 +80,28 @@ body{min-height:100dvh}
 #top{position:fixed;top:0;left:0;right:0;z-index:10;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:linear-gradient(180deg,rgba(255,248,243,.95),rgba(255,248,243,0))}
 .topin{max-width:480px;margin:0 auto;position:relative}
 .brand{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage2)}
-.brand .dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--sage) 50%,var(--sage2));box-shadow:0 0 0 4px rgba(127,179,148,.18)}
+.brand{gap:10px;letter-spacing:0;text-transform:none}
+.logo{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#ffe9e1 70%);box-shadow:0 8px 16px -8px rgba(150,90,95,.55),0 0 0 1.5px #fff inset;animation:logo 7s ease-in-out infinite}
+.logo svg{width:30px;height:30px}.logo img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+@keyframes logo{0%,100%{transform:perspective(200px) rotateY(-14deg)}50%{transform:perspective(200px) rotateY(14deg)}}
+.wm{display:flex;flex-direction:column;line-height:1;text-align:left}
+.wm small{font-size:9.5px;font-weight:800;letter-spacing:.32em;color:var(--sage2)}
+.wm span{font-size:19px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(90deg,var(--rose),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+#stage{padding-top:calc(92px + env(safe-area-inset-top))!important}
+/* provas sociais */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:#f6e9e4;margin-top:14px}
+.tabs button{border:0;border-radius:12px;padding:11px 8px;font:inherit;font-weight:800;font-size:14.5px;color:var(--mut);background:none;cursor:pointer;transition:.25s}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 6px 14px -8px rgba(150,90,95,.6)}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 10px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.pv{flex:0 0 74%;scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 30px -18px rgba(150,90,95,.6);transform:perspective(700px) rotateY(0);transition:transform .4s}
+.pv video,.pv img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#2a2024}
+.pv.ft img{aspect-ratio:4/5}
+.pv .cap{padding:10px 12px 12px;font-size:14px}
+.pv .cap b{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.pv.ph{display:grid;place-items:center;aspect-ratio:9/16;background:repeating-linear-gradient(135deg,#fff3ee 0 12px,#fdeae3 12px 24px);color:var(--mut);font-weight:700;font-size:14px;text-align:center;padding:20px}
+.pv.ft.ph{aspect-ratio:4/5}
+.swipe{font-size:13px;color:var(--mut);text-align:center}
 #bar{height:7px;border-radius:9px;margin-top:10px;background:rgba(122,80,90,.1);overflow:hidden}
 #bar b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#f6b8a6,var(--coral) 45%,var(--sage));transition:width .7s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
 #bar b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);transform:translateX(-100%);animation:shine 2.2s infinite}
@@ -298,7 +327,7 @@ details p{margin-top:10px;color:var(--mut);font-size:15.5px}
 </head>
 <body>
 <div id="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><canvas id="seeds"></canvas></div>
-<div id="top"><div class="topin"><button id="back" aria-label="Voltar" style="display:none">‹</button><div class="brand"><span class="dot"></span>Plano Desincha</div><div id="bar"><b></b></div></div></div>
+<div id="top"><div class="topin"><button id="back" aria-label="Voltar" style="display:none">‹</button><div class="brand"><span class="logo" id="logo"></span><span class="wm"><small>PLANO</small><span>Desincha</span></span></div><div id="bar"><b></b></div></div></div>
 <div id="stage"><main id="app"></main></div>
 <div id="float"><button class="btn buy" id="floatBtn">Começar meu plano agora</button></div>
 
@@ -361,6 +390,32 @@ const EVENTOS = {
 };
 const evento = () => (EVENTOS[S.evento]||EVENTOS['O quanto antes, sem data']);
 
+const LOGO_SVG=`<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4a6b3"/><stop offset="1" stop-color="#f2894f"/></linearGradient></defs>
+ <circle cx="20" cy="7.5" r="4" fill="url(#lgo)"/>
+ <path d="M15.2 13.2 C13 17 15.6 20.6 17.2 23 C15 26 13.4 30 15.2 33.6 L18.2 38 L19.6 30.5 L20.4 30.5 L21.8 38 L24.8 33.6 C26.6 30 25 26 22.8 23 C24.4 20.6 27 17 24.8 13.2 Q20 11.4 15.2 13.2Z" fill="url(#lgo)"/>
+ <path d="M10 25 C14 21.5 26 21.5 30 25" fill="none" stroke="#5a9675" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+document.getElementById('logo').innerHTML = C.logoImg ? `<img src="${String(C.logoImg).replace(/"/g,'')}" alt="Plano Desincha">` : LOGO_SVG;
+const DEMO = qs.get('demo')==='1';
+const temProvas = () => C.provasVideo.length || C.provasFoto.length || DEMO;
+function provas(){
+  if(!temProvas()) return '';
+  const vids = C.provasVideo.length ? C.provasVideo.map(v=>`<div class="pv">${v.vturb&&C.vturbConta?`<vturb-smartplayer id="vid-${esc(v.vturb)}" style="display:block;width:100%"></vturb-smartplayer>`:`<video src="${esc(v.video)}" ${v.poster?`poster="${esc(v.poster)}"`:''} controls playsinline preload="metadata"></video>`}<div class="cap">${v.texto?`“${esc(v.texto)}”`:''}<b>${esc(v.nome||'')}${v.idade?', '+esc(v.idade)+' anos':''}</b></div></div>`).join('')
+    : [1,2,3].map(i=>`<div class="pv ph">Vídeo de cliente ${i}<br>(coloque em CFG.provasVideo)</div>`).join('');
+  const fotos = C.provasFoto.length ? C.provasFoto.map(f=>`<div class="pv ft"><img src="${esc(f.img)}" alt="" loading="lazy"><div class="cap">${f.texto?`“${esc(f.texto)}”`:''}<b>${esc(f.nome||'')}${f.idade?', '+esc(f.idade)+' anos':''}</b></div></div>`).join('')
+    : [1,2,3].map(i=>`<div class="pv ft ph">Foto ou print de cliente ${i}<br>(coloque em CFG.provasFoto)</div>`).join('');
+  return `<div class="glass" id="provas"><h2>Mulheres que já desincharam</h2><p class="sub">Resultados reais de quem seguiu o plano.</p>
+   <div class="tabs"><button class="on" data-tab="v">🎥 Vídeos</button><button data-tab="f">📸 Fotos e prints</button></div>
+   <div class="rail" data-rail="v">${vids}</div><div class="rail" data-rail="f" style="display:none">${fotos}</div><p class="swipe">Arraste para o lado ›</p></div>`;
+}
+function bindProvas(){
+  const box=document.getElementById('provas'); if(!box) return;
+  box.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+    box.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
+    box.querySelectorAll('[data-rail]').forEach(r=>r.style.display=r.dataset.rail===b.dataset.tab?'flex':'none');
+    box.querySelectorAll('video').forEach(v=>v.pause());
+  });
+  if(C.vturbConta && C.provasVideo.some(v=>v.vturb)) C.provasVideo.filter(v=>v.vturb).forEach(v=>{const s=document.createElement('script');s.async=true;s.src=`https://scripts.converteai.net/${C.vturbConta}/players/${v.vturb}/v4/player.js`;document.head.appendChild(s);});
+}
 function dep(i){
   const d = C.depoimentos[i % Math.max(C.depoimentos.length,1)];
   if(!d) return '';
@@ -474,6 +529,7 @@ const SCREENS = [
  {id:'loading', loading:true},
  {id:'diag', diag:true},
  {id:'plano', plano:true},
+ {id:'provas', when:temProvas, render(){ return '' }, provas:true},
  {id:'oferta', oferta:true}
 ];
 
@@ -502,7 +558,8 @@ function render(){
   document.getElementById('float').style.display = s.oferta ? 'block':'none';
   progress(); window.scrollTo(0,0);
   let h='';
-  if(s.render) h=`<div class="glass tilt">${s.render()}</div>`;
+  if(s.provas) h=provas()+`<button class="btn" data-go>Quero ver o meu plano</button>`;
+  else if(s.render) h=`<div class="glass tilt">${s.render()}</div>`;
   else if(s.opts) h=renderQ(s);
   else if(s.mirror) h=`<div class="glass tilt mirror">${s.icon?`<div class="icon">${s.icon}</div>`:''}${s.mirror()}</div>${s.dep!=null?dep(s.dep):''}<button class="btn" data-go>${s.btn||'Continuar'}</button>`;
   else if(s.input) h=renderInput(s.input);
@@ -698,6 +755,7 @@ function renderOferta(){
    <div class="deadline"><i></i><span>${prazo()}</span></div></div>
   <div class="glass"><h2>E você ainda recebe</h2><ul class="list"><li><b>Cardápio Anti-Estufamento das Festas</b>: pra aproveitar Natal e Réveillon sem acordar inchada</li><li><b>Lista de Compras do Truque da Fibra</b>: tudo o que você precisa, achado em qualquer mercado</li></ul></div>
   <div class="glass gar"><div class="seal"><span>7 DIAS<br>DE<br>GARANTIA</span></div><p>Se você não sentir a barriga mais leve, devolvemos 100% do valor, sem perguntas. É só pedir dentro de 7 dias.</p></div>
+  ${provas()}
   ${deps}
   <h2 style="margin-top:26px">Perguntas frequentes</h2>
   <details><summary>Funciona pra quem tem intestino muito preso?</summary><p>Sim. É o tipo que mais costuma responder. A dose de fibra sobe aos poucos, sempre com água.</p></details>
@@ -775,6 +833,7 @@ function bind(s){
     });
   }
   if(s.loading) runLoading();
+  bindProvas();
 }
 
 render();
