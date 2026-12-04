@@ -595,7 +595,7 @@ function renderRange(c){
   <input type="range" id="rg" min="${c.min}" max="${c.max}" value="${v}" step="1" aria-label="${c.q}"><div class="steps"><button data-s="-1" aria-label="menos">−</button><button data-s="1" aria-label="mais">+</button></div></div></div><button class="btn" data-next>Continuar</button>`;
 }
 function renderTiles(c){
-  return `<h2>${c.q}</h2><div class="grid2">${c.items.map((t,i)=>`<button class="tile${S[c.key]===t[0]?' on':''}" data-i="${i}"><img src="img/barriga-${i+1}.webp" alt="${t[0]}" width="300" height="400"><span>${t[0]}</span></button>`).join('')}</div>`;
+  return `<h2>${c.q}</h2><div class="grid2">${c.items.map((t,i)=>`<button class="tile${S[c.key]===t[0]?' on':''}" data-i="${i}"><img src="img/barriga-${[2,1,3,4][i]}.webp" alt="${t[0]}" width="300" height="400"><span>${t[0]}</span></button>`).join('')}</div>`;
 }
 
 /* mini-VSLs: com vídeo VTurb, mostra o player; sem vídeo, mostra o roteiro em stories 3D */
