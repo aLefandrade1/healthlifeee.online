@@ -39,7 +39,7 @@ window.CFG = {
   // Vídeo: { video: "https://.../depo1.mp4", poster: "capa.jpg", nome: "Ana", idade: 42, texto: "legenda curta" }
   //    ou  { vturb: "ID-do-player", nome: "Ana", texto: "..." }
   provasVideo: [],
-  // Foto / print: { img: "https://.../print1.jpg", nome: "Ana", idade: 42, texto: "legenda curta" }
+  // Foto: { img: "https://.../print1.jpg", nome: "Ana", idade: 42, texto: "legenda curta" }
   provasFoto: []
 };
 /* =============================================================== */
@@ -327,7 +327,7 @@ details p{margin-top:10px;color:var(--mut);font-size:15.5px}
 </head>
 <body>
 <div id="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><canvas id="seeds"></canvas></div>
-<div id="top"><div class="topin"><button id="back" aria-label="Voltar" style="display:none">‹</button><div class="brand"><span class="logo" id="logo"></span><span class="wm"><small>PLANO</small><span>Desincha</span></span></div><div id="bar"><b></b></div></div></div>
+<div id="top"><div class="topin"><div class="brand"><span class="logo" id="logo"></span><span class="wm"><small>PLANO</small><span>Desincha</span></span></div><div id="bar"><b></b></div></div></div>
 <div id="stage"><main id="app"></main></div>
 <div id="float"><button class="btn buy" id="floatBtn">Começar meu plano agora</button></div>
 
@@ -368,7 +368,6 @@ const C = window.CFG;
 const S = {};
 const app = document.getElementById('app');
 const bar = document.querySelector('#bar b');
-const backBtn = document.getElementById('back');
 const hist = [];
 const qs = new URLSearchParams(location.search);
 const HV = (qs.get('h')||'a').toLowerCase();
@@ -402,9 +401,9 @@ function provas(){
   const vids = C.provasVideo.length ? C.provasVideo.map(v=>`<div class="pv">${v.vturb&&C.vturbConta?`<vturb-smartplayer id="vid-${esc(v.vturb)}" style="display:block;width:100%"></vturb-smartplayer>`:`<video src="${esc(v.video)}" ${v.poster?`poster="${esc(v.poster)}"`:''} controls playsinline preload="metadata"></video>`}<div class="cap">${v.texto?`“${esc(v.texto)}”`:''}<b>${esc(v.nome||'')}${v.idade?', '+esc(v.idade)+' anos':''}</b></div></div>`).join('')
     : [1,2,3].map(i=>`<div class="pv ph">Vídeo de cliente ${i}<br>(coloque em CFG.provasVideo)</div>`).join('');
   const fotos = C.provasFoto.length ? C.provasFoto.map(f=>`<div class="pv ft"><img src="${esc(f.img)}" alt="" loading="lazy"><div class="cap">${f.texto?`“${esc(f.texto)}”`:''}<b>${esc(f.nome||'')}${f.idade?', '+esc(f.idade)+' anos':''}</b></div></div>`).join('')
-    : [1,2,3].map(i=>`<div class="pv ft ph">Foto ou print de cliente ${i}<br>(coloque em CFG.provasFoto)</div>`).join('');
+    : [1,2,3].map(i=>`<div class="pv ft ph">Foto de cliente ${i}<br>(coloque em CFG.provasFoto)</div>`).join('');
   return `<div class="glass" id="provas"><h2>Mulheres que já desincharam</h2><p class="sub">Resultados reais de quem seguiu o plano.</p>
-   <div class="tabs"><button class="on" data-tab="v">🎥 Vídeos</button><button data-tab="f">📸 Fotos e prints</button></div>
+   <div class="tabs"><button class="on" data-tab="v">🎥 Vídeos</button><button data-tab="f">📸 Fotos</button></div>
    <div class="rail" data-rail="v">${vids}</div><div class="rail" data-rail="f" style="display:none">${fotos}</div><p class="swipe">Arraste para o lado ›</p></div>`;
 }
 function bindProvas(){
@@ -550,11 +549,10 @@ function go(next){
   };
   if(cur && !matchMedia('(prefers-reduced-motion: reduce)').matches){ cur.classList.add('out'); setTimeout(doit,340); } else doit();
 }
-backBtn.onclick=()=>{ if(!hist.length||busy) return; idx=hist.pop(); render(); };
+
 
 function render(){
   const s = SCREENS[idx];
-  backBtn.style.display = (hist.length && !['loading','diag','plano','oferta'].includes(s.id)) ? 'block':'none';
   document.getElementById('float').style.display = s.oferta ? 'block':'none';
   progress(); window.scrollTo(0,0);
   let h='';
@@ -638,16 +636,15 @@ function bindStory(n){
   const L = n===1?V1:V2; let k=0; const deck=document.getElementById('deck');
   deck.innerHTML = L.map((s,i)=>`<div class="story" data-k="${i}"><span class="tag">${n===1?'VÍDEO 1 DE 2':'VÍDEO 2 DE 2'}</span><div class="dots">${L.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
     ${s[0]?`<span class="ost${s[1]?' pain':''}">${s[0]}</span>`:''}<p>${s[2]()}</p>
-    <div class="nav"><button class="pv" data-pv ${i===0?'style="visibility:hidden"':''}>‹ Voltar</button><button data-nx>${i===L.length-1?(n===1?'Continuar o teste ›':'Ver meu diagnóstico ›'):'Próximo ›'}</button></div></div>`).join('');
+    <div class="nav"><span></span><button data-nx>${i===L.length-1?(n===1?'Continuar o teste ›':'Ver meu diagnóstico ›'):'Próximo ›'}</button></div></div>`).join('');
   const cards=[...deck.children];
   const lay=()=>cards.forEach((c,i)=>{ c.className='story'+(i<k?' gone':i===k+1?' back1':i>k+1?' back2':''); c.style.zIndex=100-i; c.style.pointerEvents=i===k?'auto':'none'; c.style.visibility=(i>k+2)?'hidden':'visible'; });
   lay();
   deck.addEventListener('click',e=>{
     if(e.target.closest('[data-nx]')){ if(k<L.length-1){k++;lay();} else go(); }
-    else if(e.target.closest('[data-pv]')){ if(k>0){k--;lay();} }
   });
   let sx=null; deck.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
-  deck.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; if(dx<-50&&k<L.length-1){k++;lay();} else if(dx>50&&k>0){k--;lay();} sx=null; });
+  deck.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; if(dx<-50&&k<L.length-1){k++;lay();} sx=null; });
 }
 function bindVturb(){
   const s=document.createElement('script');
