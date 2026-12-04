@@ -382,6 +382,7 @@ const faixa40 = () => ['40 a 49','50 a 59','60 ou mais'].includes(S.idade);
 const faixa50 = () => ['50 a 59','60 ou mais'].includes(S.idade);
 
 const EVENTOS = {
+  'Pro Natal': {nome:'Natal', data:new Date(2026,11,25)},
   'Pro Réveillon': {nome:'Réveillon', data:new Date(2026,11,31)},
   'Pras férias de janeiro': {nome:'Férias', data:new Date(2027,0,15)},
   'Pro Carnaval': {nome:'Carnaval', data:new Date(2027,1,6)},
@@ -730,7 +731,7 @@ function renderPlano(){
 }
 function prazo(){
   const ev=evento(); const dia=`<b>hoje, ${fmt(hoje)}</b>`;
-  const em={'Réveillon':'no Réveillon','Férias':'nas férias','Carnaval':'no Carnaval'}[ev.nome];
+  const em={'Natal':'no Natal','Réveillon':'no Réveillon','Férias':'nas férias','Carnaval':'no Carnaval'}[ev.nome];
   if(!em) return `Pra ver sua barriga plana e desinchada, você precisa começar ${dia}.`;
   return `Pra chegar ${em} com a barriga plana, lisa e desinchada, você precisa começar ${dia}.`;
 }
