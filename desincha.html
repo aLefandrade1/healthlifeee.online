@@ -619,16 +619,18 @@ const V1 = [
  ['O VILÃO',1, ()=>`Quando você entra numa dieta pra perder a barriga, o que você corta? Comida. Troca tudo por bolacha de arroz e produto light. Resultado: <b>menos fibra ainda</b>. O intestino trava de vez, e a barriga estufa mais.`],
  ['',0, ()=>`Você passou fome e piorou. Não porque você errou, mas porque te ensinaram o contrário do que funciona.`],
  ['A PROVA',0, ()=>`Amanhã de manhã, antes de comer, coloca a mão na barriga. Depois coloca de novo às seis da tarde. Essa diferença é inchaço, e inchaço sai rápido.`],
- ['O TRUQUE DA FIBRA',0, ()=>`As nossas avós não tinham barriga estufada, e não era por causa de academia. Era por uma coisa que elas faziam toda manhã, e que agora os americanos redescobriram com outro nome. Pra te mostrar a dose certa pro seu corpo, preciso de mais algumas respostas.`]
+ ['O DETALHE QUE NINGUÉM CONTA',0, ()=>`Se a fibra faz o intestino andar, o óbvio seria encher o prato de fibra. É isso que viralizou nos Estados Unidos com o nome de <b>fibermaxxing</b>. Só que muita mulher que tenta por conta própria fica com a barriga <b>ainda mais estufada</b>.`],
+ ['O LADO B DA FIBRA',1, ()=>`Do jeito errado, a fibra estufa. Na quantidade errada, na hora errada e sem água, ela fermenta ainda mais.`],
+ ['O TRUQUE DA FIBRA',0, ()=>`Existe um jeito de colocar a fibra de volta que faz o intestino andar <b>sem estufar</b>: o <b>Truque da Fibra</b>. Mas a dose muda de mulher pra mulher. Pra te mostrar a sua, preciso de mais algumas respostas.`]
 ];
 const V2 = [
- ['O QUE A VÓ FAZIA',0, ()=>`Lembra da coisa que as avós faziam toda manhã? Chia ou linhaça de molho na água, antes do café. Elas estavam alimentando o intestino.`],
- ['FIBERMAXXING',0, ()=>`Hoje, nos Estados Unidos, milhões de mulheres fazem o mesmo e deram outro nome: <b>fibermaxxing</b>. Aqui a gente chama de <b>Truque da Fibra</b>.`],
- ['COMER MAIS PRA BARRIGA DIMINUIR',0, ()=>`${nome()}, pra barriga diminuir você não vai comer menos. <b>Vai comer mais</b>: mais da fibra certa, na ordem certa. O intestino volta a andar, a fermentação para, o gás diminui e a barriga desincha.`],
- ['PASSO 1 · AO ACORDAR',0, ()=>`<b>O gel da vó.</b> Um copo de água com uma colher de chia ou psyllium, de molho. Ele forma um gel que acorda o intestino logo cedo.`],
+ ['POR QUE “NÃO FUNCIONOU”',0, ()=>`Lembra que a fibra, do jeito errado, estufa? É por isso que tanta mulher começa a comer aveia, chia, psyllium… e desiste dizendo “isso não funciona pra mim”. Funciona. O problema são <b>três erros</b>.`],
+ ['OS 3 ERROS',1, ()=>`<b>1.</b> Colocar tudo de uma vez: o intestino parado leva um susto e fermenta. <b>2.</b> Comer a fibra na hora errada. <b>3.</b> Esquecer da água: fibra sem água vira um bolo parado lá dentro.`],
+ ['COMER MAIS PRA BARRIGA DIMINUIR',0, ()=>`O <b>Truque da Fibra</b> corrige os três. ${nome()}, pra barriga diminuir você não vai comer menos. <b>Vai comer mais</b>: mais da fibra certa, na hora certa, com água. O intestino volta a andar, a fermentação para, o gás diminui e a barriga desincha.`],
+ ['PASSO 1 · AO ACORDAR',0, ()=>`<b>O gel da manhã.</b> Um copo de água com uma colher de chia ou psyllium, de molho. O gel já entra com a água junto e acorda o intestino logo cedo.`],
  ['PASSO 2 · NO ALMOÇO',0, ()=>`<b>A ordem do prato.</b> Primeiro salada e legumes, depois feijão e proteína, por último o arroz. A mesma comida, numa ordem diferente.`],
  ['PASSO 3 · FIM DA TARDE',0, ()=>`<b>A gelatina saciante.</b> Uma gelatina com proteína e fibra segura a fome até o jantar. E 5 minutos de um movimento simples, encostada na parede, pra soltar o gás preso.`],
- ['IMPORTANTE',1, ()=>`Fibra se aumenta <b>aos poucos</b>, e sempre com água. Quem dobra a fibra de uma vez estufa mais. Por isso o plano sobe a dose dia a dia, no ritmo do seu corpo.`],
+ ['E O ERRO Nº 1?',1, ()=>`O plano resolve sozinho: começa com <b>meia dose</b> e vai subindo dia a dia, sempre com água, no ritmo do seu corpo.`],
  ['O QUE VOCÊ VAI SENTIR',0, ()=>`Primeiro, o intestino volta a funcionar. Depois, a barriga para de crescer no fim da tarde e a calça começa a fechar sem prender a respiração. Em 21 dias, você olha de lado no espelho e vê outra barriga.`],
  ['SEU PLANO',0, ()=>`A dose de fibra, a água, as receitas e o movimento mudam de mulher pra mulher. Por isso o <b>Plano Desincha</b> é um aplicativo: ele libera um passo por dia, no seu ritmo, com base nas suas respostas.`]
 ];
@@ -700,7 +702,7 @@ function tipo(){
   const it=S.intestino||'';
   if(faixa40() && ['Ciclo irregular','Na menopausa ou perto dela'].includes(S.hormonio)) return {n:'Barriga Hormonal', t:'Os hormônios estão deixando seu intestino mais lento e seu corpo retém mais líquido. É por isso que a barriga mudou, mesmo sem você mudar o que come. O Truque da Fibra funciona muito bem no seu caso quando a dose sobe devagar e vem junto com a gelatina saciante no fim da tarde.'};
   if(it.includes('2 ou 3')||it.includes('4 dias')||it.includes('não esvaziou')) return {n:'Barriga de Intestino Lento', t:'Seu intestino está trabalhando devagar, e é isso que faz sua barriga crescer ao longo do dia. A boa notícia: esse é o tipo que mais costuma responder ao Truque da Fibra. Seu plano começa com uma dose leve e sobe aos poucos até a quantidade ideal pro seu peso.'};
-  return {n:'Barriga de Fermentação', t:'Seu intestino até funciona, mas alguns alimentos fermentam e enchem sua barriga de gás. Por isso ela estufa depois de certas refeições. Seu plano usa a ordem do prato e o gel da vó pra reduzir a fermentação, sem cortar o que você gosta.'};
+  return {n:'Barriga de Fermentação', t:'Seu intestino até funciona, mas alguns alimentos fermentam e enchem sua barriga de gás. Por isso ela estufa depois de certas refeições. Seu plano usa a ordem do prato e o gel da manhã pra reduzir a fermentação, sem cortar o que você gosta.'};
 }
 function renderDiag(){
   const T=tipo(); S.tipo=T.n;
@@ -736,7 +738,7 @@ function renderPlano(){
    <text x="295" y="170" font-size="12" font-weight="800" fill="#3b2b31" text-anchor="end">${esc(fim)}</text></svg>
    <p class="note">Ilustração. O ritmo varia de pessoa pra pessoa.</p></div>
   <div class="glass"><div class="tl">
-   <div><b>Dias 1 a 3:</b> o gel da vó em meia dose e a ordem do prato. Objetivo: o intestino voltar a andar.</div>
+   <div><b>Dias 1 a 3:</b> o gel da manhã em meia dose e a ordem do prato. Objetivo: o intestino voltar a andar.</div>
    <div><b>Dias 4 a 7:</b> dose completa e a gelatina saciante às 17h. Objetivo: a barriga parar de crescer no fim da tarde.</div>
    <div><b>Dias 8 a 21:</b> cardápio completo, com ${esc(nao)} incluídos, e 5 minutos de movimento na parede.</div></div></div>
   <button class="btn buy" data-go>Quero começar meu plano</button>`;
@@ -754,10 +756,10 @@ function renderOferta(){
   return `<div class="center"><span class="eyebrow">Plano reservado</span></div><h1>${nome()}, seu Plano Desincha ${ev.data?`<span class="hl">${esc(ev.nome)}</span>`:''} está pronto</h1>
   <p class="sub">21 dias pra desinchar a barriga com o Truque da Fibra, sem dieta da fome e sem cortar o que você gosta.</p>
   <div class="phone"><div class="scrn"><div class="notch"></div><h4>Olá, ${nome()} 👋</h4><p class="tp">${esc(S.tipo||'')}</p>
-   <div class="d on">Dia 1 · Gel da vó <span>▶</span></div><div class="d lk">Dia 2 · Ordem do prato <span>🔒</span></div><div class="d lk">Dia 3 · Gelatina saciante <span>🔒</span></div><div class="d lk">… até o dia 21 <span>🔒</span></div></div><div class="glare"></div></div>
+   <div class="d on">Dia 1 · Gel da manhã <span>▶</span></div><div class="d lk">Dia 2 · Ordem do prato <span>🔒</span></div><div class="d lk">Dia 3 · Gelatina saciante <span>🔒</span></div><div class="d lk">… até o dia 21 <span>🔒</span></div></div><div class="glare"></div></div>
   <div class="glass tilt"><h2>O que tem no seu app</h2><ul class="list">
    <li>Plano de 21 dias, um passo liberado por dia</li><li>Dose de fibra e de água calculada para o seu peso</li>
-   <li>Receitas do gel da vó, da gelatina saciante e de cafés da manhã com fibra</li><li>Guia da ordem do prato, com exemplos de almoço</li>
+   <li>Receitas do gel da manhã, da gelatina saciante e de cafés da manhã com fibra</li><li>Guia da ordem do prato, com exemplos de almoço</li>
    <li>Movimentos de 5 minutos na parede para soltar o gás</li><li>Diário da barriga: foto e medida nos dias 1, 7, 14 e 21</li><li>Lembretes no celular</li></ul>
    ${anc}
    <div class="price"><div class="v"><small>R$</small>${esc(C.preco)}</div>${C.parcelas?`<p class="anc">${esc(C.parcelas)}</p>`:''}<p class="anc">pagamento único · acesso imediato</p></div>
