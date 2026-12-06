@@ -20,12 +20,15 @@ window.CFG = {
   // Pixel Utmify desta oferta. Deixe vazio para não carregar.
   utmifyPixelId: "",
   // Especialista. Sem nome, os textos usam "nossa nutricionista".
-  nutriNome: "",
+  nutriNome: "Dilyara",
   nutriCrn: "",
   // Vídeos VTurb das mini-VSLs: ID da conta (scripts.converteai.net/<conta>/...) e ID de cada player.
   vturbConta: "",
   video1: "",
   video2: "",
+  // Alternativa grátis sem VTurb: arquivo MP4 hospedado no próprio site (usado se não houver ID VTurb).
+  video1Url: "videos/vsl1.mp4",
+  video2Url: "videos/vsl2.mp4",
   // Âncora de valor real (ex.: "R$ 250"). Vazio = a âncora não aparece.
   consultaNutri: "",
   // Imagem da tela 1 (URL, de preferência PNG sem fundo). Vazio = cena 3D padrão.
@@ -236,6 +239,10 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border:3px solid #fff
 
 /* vídeo / stories */
 .vid{border-radius:20px;overflow:hidden;background:#000;margin-top:14px;box-shadow:var(--sh)}
+.nv{position:relative}.nv video{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer}
+.snd{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:12px 18px;border:0;border-radius:999px;background:rgba(229,57,53,.92);color:#fff;font:700 15px/1 inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:pul 1.4s ease-in-out infinite;cursor:pointer}
+@keyframes pul{50%{transform:scale(1.06)}}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.25)}.pbar i{display:block;height:100%;width:0;background:var(--coral)}
 .deck{position:relative;height:400px;margin-top:16px;transform-style:preserve-3d}
 .story{position:absolute;inset:0;border-radius:24px;padding:46px 22px 22px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
   background:linear-gradient(165deg,#fff 0%,#fff1ea 60%,#fde4dc 100%);border:1px solid #fff;
@@ -389,7 +396,7 @@ const HV = (qs.get('h')||'a').toLowerCase();
 const hoje = new Date();
 const fmt = d => d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 const nutri = C.nutriNome ? C.nutriNome : 'nossa nutricionista';
-const Nutri = C.nutriNome ? C.nutriNome : 'Nossa nutricionista';
+const Nutri = C.nutriNome ? C.nutriNome+' · criadora do Truque da Fibra' : 'Truque da Fibra';
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nome = () => esc(S.nome || 'Você');
 const faixa40 = () => ['40 a 49','50 a 59','60 ou mais'].includes(S.idade);
@@ -647,7 +654,21 @@ function renderVideo(n){
     return `<h2>${titulo}</h2>${byline()}<div class="vid"><vturb-smartplayer id="vid-${esc(id)}" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer></div>
     <p class="note" id="vwait">O botão para continuar aparece durante o vídeo.</p><button class="btn" data-go style="display:none" id="vbtn">${n===1?'Continuar o teste':'Ver meu diagnóstico'}</button>`;
   }
+  const url = n===1?C.video1Url:C.video2Url;
+  if(url){
+    return `<h2>${titulo}</h2>${byline()}<div class="vid nv"><video id="nv" src="${esc(url)}" autoplay muted playsinline webkit-playsinline preload="auto"></video><button class="snd" id="snd" type="button">🔊 Toque para ouvir</button><div class="pbar"><i id="pb"></i></div></div>
+    <p class="note" id="vwait">O botão para continuar aparece durante o vídeo.</p><button class="btn" data-go style="display:none" id="vbtn">${n===1?'Continuar o teste':'Ver meu diagnóstico'}</button>`;
+  }
   return `<h2>${titulo}</h2>${byline()}<div class="deck" id="deck"></div>`;
+}
+function bindNative(){
+  const v=document.getElementById('nv'), snd=document.getElementById('snd'), pb=document.getElementById('pb');
+  const show=()=>{const b=document.getElementById('vbtn'); if(b&&b.style.display==='none'){b.style.display='block'; document.getElementById('vwait').style.display='none';}};
+  snd.addEventListener('click',e=>{e.stopPropagation(); v.currentTime=0; v.muted=false; v.play(); snd.remove();});
+  v.addEventListener('click',()=>{ if(v.muted){snd.click();return;} v.paused?v.play():v.pause(); });
+  v.addEventListener('timeupdate',()=>{ if(!v.duration) return; const r=v.currentTime/v.duration; pb.style.width=(100*(1-Math.pow(1-r,2.2)))+'%'; if(!v.muted && v.duration-v.currentTime<12) show(); });
+  v.addEventListener('ended',show);
+  setTimeout(show, 240000);
 }
 function bindStory(n){
   const L = n===1?V1:V2; let k=0; const deck=document.getElementById('deck');
@@ -838,7 +859,7 @@ function bind(s){
   if(s.tiles){
     app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{ S[s.tiles.key]=s.tiles.items[+b.dataset.i][0]; app.querySelectorAll('.tile').forEach(x=>x.classList.remove('on')); b.classList.add('on'); setTimeout(()=>go(),320); });
   }
-  if(s.video){ if(document.getElementById('deck')) bindStory(s.video); else bindVturb(); }
+  if(s.video){ if(document.getElementById('deck')) bindStory(s.video); else if(document.getElementById('nv')) bindNative(); else bindVturb(); }
   if(s.commit){
     app.querySelectorAll('[data-commit]').forEach(b=>b.onclick=()=>{
       S.compromisso=b.dataset.commit;
