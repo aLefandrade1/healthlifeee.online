@@ -21,6 +21,7 @@ window.CFG = {
   utmifyPixelId: "",
   // Especialista. Sem nome, os textos usam "nossa nutricionista".
   nutriNome: "Dilyara",
+  nutriFoto: "img/dilyara.jpg",   // foto redonda ao lado do nome (vazio = inicial)
   nutriCrn: "",
   // Vídeos VTurb das mini-VSLs: ID da conta (scripts.converteai.net/<conta>/...) e ID de cada player.
   vturbConta: "",
@@ -262,6 +263,7 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px;border:3px solid #fff
 .story .nav button{border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(180deg,#9fcdb0,var(--sage2));box-shadow:0 5px 0 #437a5b}
 .story .nav button.pv{background:#fff;color:var(--mut);box-shadow:0 4px 10px -6px rgba(150,90,95,.5)}
 .by{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;color:var(--mut);font-size:14px}
+.by img.av{object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .by .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ffd0c0,var(--rose));display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
 
 /* loading */
@@ -341,6 +343,7 @@ details p{margin-top:10px;color:var(--mut);font-size:15.5px}
 .foot{font-size:12px;color:#a8979c;text-align:center;margin-top:30px;line-height:1.6}
 .foot a{color:var(--mut)}
 #assina{position:relative;font-size:12px;color:#a8979c;text-align:center;margin:26px 0 0;line-height:1.55}
+#assina img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15);margin-bottom:4px}
 #assina b{color:var(--mut);font-weight:600}
 
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
@@ -349,7 +352,7 @@ details p{margin-top:10px;color:var(--mut);font-size:15.5px}
 <body>
 <div id="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><canvas id="seeds"></canvas></div>
 <div id="top"><div class="topin"><div class="brand"><span class="logo" id="logo"></span><span class="wm"><small>PLANO</small><span>Desincha</span></span></div><div id="bar"><b></b></div></div></div>
-<div id="stage"><main id="app"></main><p id="assina">Um método de <b>Dilyara</b><br>criadora do Truque da Fibra</p></div>
+<div id="stage"><main id="app"></main><p id="assina"><img src="img/dilyara.jpg" alt="Dilyara" width="40" height="40"><br>Um método de <b>Dilyara</b><br>criadora do Truque da Fibra</p></div>
 <div id="float"><button class="btn buy" id="floatBtn">Começar meu plano agora</button></div>
 
 <script>
@@ -648,7 +651,7 @@ const V2 = [
 ];
 function byline(){
   const ini=(C.nutriNome||'N').trim()[0].toUpperCase();
-  return `<div class="by"><span class="av">${esc(ini)}</span>${esc(Nutri)}${C.nutriCrn?' · CRN '+esc(C.nutriCrn):''}</div>`;
+  return `<div class="by">${C.nutriFoto?`<img class="av" src="${esc(C.nutriFoto)}" alt="${esc(C.nutriNome)}" width="32" height="32">`:`<span class="av">${esc(ini)}</span>`}${esc(Nutri)}${C.nutriCrn?' · CRN '+esc(C.nutriCrn):''}</div>`;
 }
 function renderVideo(n){
   const id = n===1?C.video1:C.video2;
