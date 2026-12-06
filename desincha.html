@@ -582,6 +582,7 @@ function go(next){
 function render(){
   const s = SCREENS[idx];
   document.getElementById('float').style.display = s.oferta ? 'block':'none';
+  const assina=document.getElementById('assina'); if(assina) assina.style.display = s.video ? 'none':'';
   progress(); window.scrollTo(0,0);
   let h='';
   if(s.provas) h=provas()+`<button class="btn" data-go>Quero ver o meu plano</button>`;
