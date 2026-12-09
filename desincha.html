@@ -15,10 +15,14 @@
 window.CFG = {
   // Link do checkout (a Utmify repassa as UTMs automaticamente)
   checkoutUrl: "#",
-  preco: "37",
+  preco: "29,90",
   parcelas: "",                 // ex.: "ou 5x de R$ 8,24"
   // Pixel Utmify desta oferta. Deixe vazio para não carregar.
   utmifyPixelId: "",
+  // Pixel do Facebook (Meta). Eventos: PageView (entrada), ViewContent (oferta),
+  // Lead (terminou o quiz) e CliqueCheckout (clicou em comprar).
+  // InitiateCheckout e Purchase são disparados pela Kirvano.
+  fbPixelId: "",
   // Especialista. Sem nome, os textos usam "nossa nutricionista".
   nutriNome: "Dilyara",
   nutriFoto: "img/dilyara.jpg?v=2",   // foto redonda ao lado do nome (vazio = inicial)
@@ -47,6 +51,16 @@ window.CFG = {
   provasFoto: []
 };
 /* =============================================================== */
+if (CFG.fbPixelId) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CFG.fbPixelId);
+  fbq('track', 'PageView');
+}
+window.px = function(ev, data, custom){ try{ if(window.fbq) fbq(custom?'trackCustom':'track', ev, data||{}); }catch(e){} };
 if (CFG.utmifyPixelId) {
   window.pixelId = CFG.utmifyPixelId;
   var a = document.createElement("script");
@@ -579,8 +593,15 @@ function go(next){
 }
 
 
+const pxFeito={};
+function pxTela(s){
+  if(pxFeito[s.id]) return; pxFeito[s.id]=1;
+  if(s.id==='diag') px('Lead',{content_name:'Desincha 21 - quiz completo'});
+  if(s.id==='oferta') px('ViewContent',{content_name:'Desincha 21',value:(parseFloat(String(C.preco).replace(',','.'))||0),currency:'BRL'});
+}
 function render(){
   const s = SCREENS[idx];
+  pxTela(s);
   document.getElementById('float').style.display = s.oferta ? 'block':'none';
   const assina=document.getElementById('assina'); if(assina) assina.style.display = s.video ? 'none':'';
   progress(); window.scrollTo(0,0);
@@ -793,7 +814,7 @@ function renderOferta(){
    <li>Receitas do gel da manhã, da gelatina saciante e de cafés da manhã com fibra</li><li>Guia da ordem do prato, com exemplos de almoço</li>
    <li>Movimentos de 5 minutos na parede para soltar o gás</li><li>Diário da barriga: foto e medida nos dias 1, 7, 14 e 21</li><li>Lembretes no celular</li></ul>
    ${anc}
-   <div class="price"><div class="v"><small>R$</small>${esc(C.preco)}</div>${C.parcelas?`<p class="anc">${esc(C.parcelas)}</p>`:''}<p class="anc">pagamento único · acesso imediato</p></div>
+   <div class="price"><div class="v"><small>R$</small>${esc(C.preco)}</div>${C.parcelas?`<p class="anc">${esc(C.parcelas)}</p>`:''}<p class="anc">pagamento único · acesso enviado por e-mail em até 24h</p></div>
    <button class="btn buy" data-buy>Começar meu plano agora</button>
    <div class="deadline"><i></i><span>${prazo()}</span></div></div>
   <div class="glass"><h2>E você ainda recebe</h2><ul class="list"><li><b>Cardápio Anti-Estufamento das Festas</b>: pra aproveitar Natal e Réveillon sem acordar inchada</li><li><b>Lista de Compras do Truque da Fibra</b>: tudo o que você precisa, achado em qualquer mercado</li></ul></div>
@@ -813,6 +834,7 @@ function renderOferta(){
 function buy(){
   const u = C.checkoutUrl;
   if(!u || u==='#'){ alert('Configure o link do checkout em CFG.checkoutUrl'); return; }
+  px('CliqueCheckout',{value:(parseFloat(String(C.preco).replace(',','.'))||0),currency:'BRL'},true);
   location.href = u + (location.search ? (u.includes('?')?'&':'?') + location.search.slice(1) : '');
 }
 document.getElementById('floatBtn').onclick=buy;
