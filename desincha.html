@@ -17,7 +17,7 @@ window.CFG = {
   // O quiz repassa as UTMs do anúncio para cá e a SyncPay grava na venda.
   checkoutUrl: "https://syncpaycheckout.com/checkout/a36a8c00-348a-4358-a005-bb175fdcd4d3+a36a8c55-4804-40da-8f8c-d2b3ae6ae9aa",
   // Microsoft Clarity (gravação de sessões e mapa de calor). Cole o ID do projeto. Vazio = não carrega.
-  clarityId: "",
+  clarityId: "zq5nm13fhb",
   preco: "29,90",
   parcelas: "",                 // ex.: "ou 5x de R$ 8,24"
   // Pixel Utmify desta oferta. Deixe vazio para não carregar.
@@ -369,7 +369,7 @@ details p{margin-top:10px;color:var(--mut);font-size:15.5px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
 </style>
 </head>
-<body>
+<body data-clarity-mask="true">
 <div id="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><canvas id="seeds"></canvas></div>
 <div id="top"><div class="topin"><div class="brand"><span class="logo" id="logo"></span><span class="wm"><small>PLANO</small><span>Desincha</span></span></div><div id="bar"><b></b></div></div></div>
 <div id="stage"><main id="app"></main><p id="assina"><img src="img/dilyara.jpg?v=2" alt="Dilyara" width="40" height="40"><br>Um método de <b>Dilyara</b><br>criadora do Truque da Fibra</p></div>
