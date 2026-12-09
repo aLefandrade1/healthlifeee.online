@@ -13,8 +13,11 @@
 <script>
 /* ================== CONFIGURAÇÃO (edite aqui) ================== */
 window.CFG = {
-  // Link do checkout (a Utmify repassa as UTMs automaticamente)
-  checkoutUrl: "https://link.syncpayments.com.br/mkKaaS",
+  // Link DIRETO do checkout SyncPay (o link curto link.syncpayments.com.br perde as UTMs no redirecionamento).
+  // O quiz repassa as UTMs do anúncio para cá e a SyncPay grava na venda.
+  checkoutUrl: "https://syncpaycheckout.com/checkout/a36a8c00-348a-4358-a005-bb175fdcd4d3+a36a8c55-4804-40da-8f8c-d2b3ae6ae9aa",
+  // Microsoft Clarity (gravação de sessões e mapa de calor). Cole o ID do projeto. Vazio = não carrega.
+  clarityId: "",
   preco: "29,90",
   parcelas: "",                 // ex.: "ou 5x de R$ 8,24"
   // Pixel Utmify desta oferta. Deixe vazio para não carregar.
@@ -61,6 +64,11 @@ if (CFG.fbPixelId) {
   fbq('track', 'PageView');
 }
 window.px = function(ev, data, custom){ try{ if(window.fbq) fbq(custom?'trackCustom':'track', ev, data||{}); }catch(e){} };
+if (CFG.clarityId) {
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CFG.clarityId);
+}
 if (CFG.utmifyPixelId) {
   window.pixelId = CFG.utmifyPixelId;
   var a = document.createElement("script");
@@ -594,8 +602,15 @@ function go(next){
 
 
 const pxFeito={};
+// Marcos do funil (evento personalizado no pixel, 1x por visita). Comparando as contagens
+// no Gerenciador de Eventos dá pra ver em que parte do quiz as pessoas saem.
+const ETAPAS={idade:'Q01_Comecou',peso:'Q02_Peso',silhueta:'Q03_Silhueta',vsl1:'Q04_Video1',
+  tentou:'Q05_PosVideo1',naoabre:'Q06_Meio',compromisso:'Q07_Compromisso',vsl2:'Q08_Video2',
+  diag:'Q09_Diagnostico',oferta:'Q10_Oferta'};
 function pxTela(s){
+  try{ if(window.clarity) clarity('set','etapa',s.id); }catch(e){}
   if(pxFeito[s.id]) return; pxFeito[s.id]=1;
+  if(ETAPAS[s.id]) px(ETAPAS[s.id],{etapa:s.id,versao:(qs.get('h')||'a')},true);
   if(s.id==='diag') px('Lead',{content_name:'Desincha 21 - quiz completo'});
   if(s.id==='oferta') px('ViewContent',{content_name:'Desincha 21',value:(parseFloat(String(C.preco).replace(',','.'))||0),currency:'BRL'});
 }
