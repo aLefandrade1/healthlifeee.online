@@ -49,7 +49,7 @@ window.CFG = {
   // PROVAS SOCIAIS REAIS, só em imagem (foto ou print). Use só clientes reais, com autorização.
   // Vazio = a tela de provas não aparece.
   // Formato: { img: "img/provas/prova1.jpg", nome: "Ana", idade: 42, texto: "legenda curta (opcional)" }
-  provasFoto: []
+  provasFoto: [1,2,3,4,5,6].map(i=>({ img: "img/prova"+i+".jpg?v=1" }))
 };
 /* =============================================================== */
 if (CFG.fbPixelId) {
@@ -446,9 +446,9 @@ const DEMO = qs.get('demo')==='1';
 const temProvas = () => C.provasFoto.length || DEMO;
 function provas(){
   if(!temProvas()) return '';
-  const fotos = C.provasFoto.length ? C.provasFoto.map(f=>`<div class="pv ft"><img src="${esc(f.img)}" alt="" loading="lazy"><div class="cap">${f.texto?`“${esc(f.texto)}”`:''}<b>${esc(f.nome||'')}${f.idade?', '+esc(f.idade)+' anos':''}</b></div></div>`).join('')
+  const fotos = C.provasFoto.length ? C.provasFoto.map(f=>`<div class="pv ft"><img src="${esc(f.img)}" alt="" loading="lazy">${(f.texto||f.nome)?`<div class="cap">${f.texto?`“${esc(f.texto)}”`:''}<b>${esc(f.nome||'')}${f.idade?', '+esc(f.idade)+' anos':''}</b></div>`:''}</div>`).join('')
     : [1,2,3].map(i=>`<div class="pv ft ph">Foto de cliente ${i}<br>(coloque em CFG.provasFoto)</div>`).join('');
-  return `<div class="glass" id="provas"><h2>Mulheres que já desincharam</h2><p class="sub">Resultados reais de quem seguiu o plano.</p>
+  return `<div class="glass" id="provas"><h2>Mulheres que já desincharam</h2><p class="sub">Participantes da fase de teste do Truque da Fibra, antes do lançamento. Resultados variam de pessoa para pessoa.</p>
    <div class="rail">${fotos}</div><p class="swipe">Arraste para o lado ›</p></div>`;
 }
 function bindProvas(){}
