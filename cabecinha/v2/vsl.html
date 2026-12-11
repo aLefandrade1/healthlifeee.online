@@ -49,7 +49,7 @@
   <div class="esconder">
     <div class="price">
       <p class="muted" style="margin:0">Acesso completo ao Método Cabecinha Redonda</p>
-      <div class="v">R$ 47</div>
+      <div class="v">R$ 27</div>
       <p class="muted" style="margin:2px 0 0">pagamento único · acesso imediato no celular</p>
     </div>
     <a class="btn pulse" id="buy" href="#" data-clarity-mask="True">QUERO O PLANO DO MEU BEBÊ</a>
@@ -79,7 +79,7 @@
     <details><summary>Meu bebê odeia ficar de bruços.</summary><p>Quase todos odeiam no começo. No app tem as posições que eles aceitam melhor, como no seu peito ou no seu colo, começando com um minuto.</p></details>
     <details><summary>Como recebo o acesso?</summary><p>Na hora. Você paga e o acesso chega no seu e-mail. É só abrir no celular.</p></details>
 
-    <a class="btn" id="buy2" href="#" data-clarity-mask="True">QUERO O PLANO DO MEU BEBÊ · R$ 47</a>
+    <a class="btn" id="buy2" href="#" data-clarity-mask="True">QUERO O PLANO DO MEU BEBÊ · R$ 27</a>
   </div>
 
   <footer>Orientações de cuidados em casa. Não substitui uma consulta médica individual.<br>Resultados variam de bebê para bebê.</footer>
@@ -109,7 +109,7 @@ var CONFIG = {
     /* InitiateCheckout na Utmify: usar detecção por URL do botão (pay.cakto.com.br/fzk7na6), não por texto */
     var t='QUERO O PLANO '+(m?'DO ':'DA ')+A.nome.toUpperCase();
     document.getElementById('buy').textContent=t;
-    document.getElementById('buy2').textContent=t+' · R$ 47';
+    document.getElementById('buy2').textContent=t+' · R$ 27';
   }
   var av=CONFIG.dra_foto?'<span class="av" style="background-image:url('+esc(CONFIG.dra_foto)+')"></span>':'<span class="av">'+esc(CONFIG.dra_nome.replace('Dra. ','').charAt(0))+'</span>';
   document.getElementById('dra').innerHTML='<div class="dra">'+av+'<div><b>'+esc(CONFIG.dra_nome)+'</b><small>'+esc(CONFIG.dra_cred||'Pediatra')+'</small></div></div>';
