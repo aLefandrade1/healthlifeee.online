@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prepared Mama · Special offer</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f2a4a">
+<!-- Carregamento antecipado do player VTurb -->
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/a863f268-2fb0-429d-88e9-42f82a5da6f4/players/6b2526910473c21b0890ccbb/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://api.vturb.com.br">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../oferta/oferta.css?v=7">
+</head>
+<body class="dark">
+
+<main class="only-video">
+  <h1 class="wait-h">Wait, mama! Your order isn't complete yet.<span>Watch the short video below.</span></h1>
+
+  <div class="loadbar">
+    <div class="loadbar-txt"><span>Loading your access…</span><b>70% complete</b></div>
+    <div class="loadbar-track"><div class="loadbar-fill"></div></div>
+  </div>
+
+  <!-- ===== VSL (VTurb) ===== -->
+  <div id="vsl" class="vsl">
+    <vturb-smartplayer id="vid-6b2526910473c21b0890ccbb" style="display:block;margin:0 auto;width:100%;"></vturb-smartplayer>
+    <script type="text/javascript">var s=document.createElement("script");s.src="https://scripts.converteai.net/a863f268-2fb0-429d-88e9-42f82a5da6f4/players/6b2526910473c21b0890ccbb/v4/player.js";s.async=!0;document.head.appendChild(s);</script>
+  </div>
+  <!-- ===== fim da VSL ===== -->
+
+  <section class="buttons-only esconder">
+    <div class="cta">
+      <cakto-upsell-buttons>
+        <cakto-upsell-accept
+          bg-color="#2fa36b"
+          text-color="#ffffff"
+          upsell-accept-url="members_area"
+          offer-id="37n9n6e"
+          app-base-url="https://app.cakto.com.br"
+          offer-type="upsell"
+          upsell-reject-url="https://healthlifeee.online/cabecinha/en/prepared-mama-special.html">
+          YES, I WANT TO BE A PREPARED MAMA · $14
+        </cakto-upsell-accept>
+        <cakto-upsell-reject
+          upsell-reject-url="https://healthlifeee.online/cabecinha/en/prepared-mama-special.html">
+          No thanks, I'll take my chances without knowing what to do
+        </cakto-upsell-reject>
+      </cakto-upsell-buttons>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+<!-- Oferta e botões aparecem no pitch da VSL (2:03, "$14") -->
+<script>
+  var delaySeconds = 123;
+  var player = document.querySelector("vturb-smartplayer");
+  player.addEventListener("player:ready", function () {
+    player.displayHiddenElements(delaySeconds, [".esconder"], { persist: true });
+  });
+</script>
+</body>
+</html>
