@@ -48,7 +48,7 @@
    Preencha quando tiver os dados REAIS. Campo vazio = item escondido. */
 var CONFIG = {
   dra_nome:  'Dra. Sofia',
-  dra_cred:  '',            // ex.: 'Pediatra · CRM-SP 123456 · RQE 7890'  (vazio = mostra só "Pediatra")
+  dra_cred:  '',            // ex.: 'Fisioterapeuta infantil'  (vazio = mostra só "Fisioterapeuta infantil")
   dra_foto:  '',            // ex.: 'img/dra-sofia.jpg'  (vazio = círculo com a inicial)
   maes_total:'',            // ex.: '3.200'  (vazio = não mostra contador)
   depoimentos: [            // SOMENTE depoimentos reais, com autorização. Vazio = tela pulada.
@@ -92,7 +92,7 @@ var CONFIG = {
   function $(id){return document.getElementById(id)}
   function draHTML(){
     var av=CONFIG.dra_foto?'<span class="av" style="background-image:url('+esc(CONFIG.dra_foto)+')"></span>':'<span class="av">'+esc(CONFIG.dra_nome.replace('Dra. ','').charAt(0))+'</span>';
-    return '<div class="dra">'+av+'<div><b>'+esc(CONFIG.dra_nome)+'</b><small>'+esc(CONFIG.dra_cred||'Pediatra')+'</small></div></div>';
+    return '<div class="dra">'+av+'<div><b>'+esc(CONFIG.dra_nome)+'</b><small>'+esc(CONFIG.dra_cred||'Fisioterapeuta infantil')+'</small></div></div>';
   }
   /* pergunta de toque único */
   function ask(step,q,hint,opts,key,next,cls,after){
