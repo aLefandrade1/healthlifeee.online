@@ -198,7 +198,7 @@ footer{text-align:center;font-size:12px;padding-top:28px;color:#6B5766}
     history[troca?'replaceState':'pushState']({n:n},''); mostra(n)}
   function baixa(l){l.forEach(function(x){(new Image()).src=''+x+'.webp'})}
   /* adianta a página do vídeo para abrir na hora */
-  function prepara(){if(prepara.f)return;prepara.f=1;[['prefetch',VSL+location.search],['prefetch','sofia.webp'],['preconnect','https://scripts.converteai.net'],['preconnect','https://cdn.converteai.net']].forEach(function(x){var l=document.createElement('link');l.rel=x[0];l.href=x[1];document.head.appendChild(l)})}
+  function prepara(){if(prepara.f)return;prepara.f=1;[['prefetch',VSL+location.search],['prefetch','sofia-preta.webp'],['preconnect','https://scripts.converteai.net'],['preconnect','https://cdn.converteai.net']].forEach(function(x){var l=document.createElement('link');l.rel=x[0];l.href=x[1];document.head.appendChild(l)})}
   volta.onclick=function(){history.back()};
   window.addEventListener('popstate',function(e){var n=e.state&&e.state.n||0;if(T[n][0]==='gerando'){n=5}mostra(n)});
   /* recarregou no meio: continua de onde parou, se as respostas existirem */
