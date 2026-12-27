@@ -13,6 +13,19 @@
 <link rel="stylesheet" href="../en/pink.css?v=1">
 <!-- Pixel Utmify: Cabecinha Redonda BR -->
 <script>window.pixelId="6af7a5591a83f2204f501b51";var a=document.createElement("script");a.setAttribute("async","");a.setAttribute("defer","");a.setAttribute("src","https://cdn.utmify.com.br/scripts/pixel/pixel.js");document.head.appendChild(a);</script>
+<!-- Clarity "Cabecinha redonda": so mede, nao muda nada na pagina. ?teste=1 desliga -->
+<script>
+if(!/[?&]teste=1/.test(location.search)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+  window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};
+  (function(d){var c=d.createElement("script");c.async=true;c.src="https://www.clarity.ms/tag/zf34uvarqx";d.head.appendChild(c)})(document);
+  clarity("set","etapa","ultima_oferta");clarity("event","ultima_oferta_viu");
+  document.addEventListener("click",function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(t.closest("cakto-upsell-accept"))clarity("event","ultima_oferta_clicou_sim");
+    else if(t.closest("cakto-upsell-reject"))clarity("event","ultima_oferta_clicou_nao");
+  },true);
+}
+</script>
 </head>
 <body>
 
